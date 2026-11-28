@@ -84,6 +84,10 @@
         ]);
       in
       {
+        # overlay 由本方面自带，不依赖 host 的 "llm-agents" role（理由见 codex.nix）。
+        nixpkgs.overlays = [
+          inputs.llm-agents.overlays.shared-nixpkgs
+        ];
         imports = [ inputs.pi-config.homeModules.default ];
         my.pi.package = pkgs.llm-agents.pi;
 

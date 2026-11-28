@@ -1,11 +1,13 @@
 {
   den,
+  inputs,
   ...
 }:
 {
   # OpenAI 官方 ChatGPT / Codex 桌面应用（https://developers.openai.com/codex/app）。
   #
   # Linux 通过 llm-agents 安装，mbp-m1 通过主机配置中的 Homebrew cask 安装。
+  # overlay 由本方面自带，不依赖 host 的 "llm-agents" role（理由见 codex.nix）。
   den.aspects.chatgpt.chatgpt =
     {
       config,
@@ -52,6 +54,9 @@
       marketplaceDir = "${config.xdg.dataHome}/org-wiki-chatgpt";
     in
     {
+      nixpkgs.overlays = [
+        inputs.llm-agents.overlays.shared-nixpkgs
+      ];
       # The installer canonicalizes the catalog root and copies only regular plugin files.
       home.activation.chatgptOrgWikiMemory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         plugin="${marketplaceDir}/plugins/org-wiki-memory"
