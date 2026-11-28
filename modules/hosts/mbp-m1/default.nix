@@ -24,7 +24,8 @@ in
           "python"
           "syncthing"
           "aria2"
-          "hermes"
+          # hermes 默认关闭，需要时再打开
+          # "hermes"
           "pi"
           "llm-agents"
           "chatgpt"

@@ -85,44 +85,46 @@ in
           name = "klchen0112";
           email = "klchen0112@gmail.com";
         };
-        sops.secrets.hermes-env = {
-          sopsFile = ../../secrets/klchen/hermes.yaml;
-          format = "yaml";
-        };
+        # hermes 默认关闭（见下方 includes 里的 <hermes>）：secret 只为它的
+        # .env 服务，关了就不再往 ~/.config/sops-nix 渲染 token。
+        # sops.secrets.hermes-env = {
+        #   sopsFile = ../../secrets/klchen/hermes.yaml;
+        #   format = "yaml";
+        # };
       };
     provides.a99r50 = {
       homeManager = { ... }: {
-        sops.secrets.hermes-telegram-env = {
-          sopsFile = ../../secrets/klchen/hermes-telegram.env;
-          format = "dotenv";
-        };
-        sops.secrets.hermes-discord-env = {
-          sopsFile = ../../secrets/klchen/hermes-discord.env;
-          format = "dotenv";
-        };
+        # sops.secrets.hermes-telegram-env = {
+        #   sopsFile = ../../secrets/klchen/hermes-telegram.env;
+        #   format = "dotenv";
+        # };
+        # sops.secrets.hermes-discord-env = {
+        #   sopsFile = ../../secrets/klchen/hermes-discord.env;
+        #   format = "dotenv";
+        # };
 
         #programs.hermes-agent = {
         #  desktop.enable = true;
         #};
-       #  services.hermes-agent = {
-       #    enable = true;
-       #    backend = {
-       #      mode = "dashboard";
-       #    };
-       #    environmentFiles = [
-       #      config.sops.secrets."hermes-telegram-env".path
-       #      config.sops.secrets."hermes-discord-env".path
-       #      config.sops.secrets."hermes-env".path
-       #    ];
-       #    settings.platforms = {
-       #      telegram = {
-       #        enabled = true;
-       #      };
-       #      discord = {
-       #        enabled = true;
-       #      };
-       #    };
-       #  };
+        #  services.hermes-agent = {
+        #    enable = true;
+        #    backend = {
+        #      mode = "dashboard";
+        #    };
+        #    environmentFiles = [
+        #      config.sops.secrets."hermes-telegram-env".path
+        #      config.sops.secrets."hermes-discord-env".path
+        #      config.sops.secrets."hermes-env".path
+        #    ];
+        #    settings.platforms = {
+        #      telegram = {
+        #        enabled = true;
+        #      };
+        #      discord = {
+        #        enabled = true;
+        #      };
+        #    };
+        #  };
       };
     };
 
@@ -167,7 +169,9 @@ in
       <im>
       <sops-home>
       <skill>
-      <hermes>
+      # hermes 默认关闭。要开：把 <hermes> 加回来，或给某个 host 的
+      # users.klchen.roles 加 "hermes"（不要两处同时加）。
+      # <hermes>
       <pi>
       <media>
       <chrome>

@@ -9,7 +9,8 @@ in
     users = {
       klchen.roles = [
         "stylix-home"
-        "hermes"
+        # hermes 默认关闭，需要时再打开
+        # "hermes"
       ];
     };
 
