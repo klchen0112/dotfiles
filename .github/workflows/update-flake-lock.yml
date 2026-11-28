@@ -3,8 +3,9 @@ name: Update flake.lock
 on:
   workflow_dispatch:
   schedule:
-    # GitHub cron uses UTC: every Friday 01:00 UTC = 09:00 Asia/Shanghai
-    - cron: "0 1 * * 5"
+    # GitHub cron uses UTC: 3rd of every month, 01:00 UTC = 09:00 Asia/Shanghai.
+    # Runs two days after .emacs.d's package update, so its PR has time to land.
+    - cron: "0 1 3 * *"
 
 jobs:
   nix-flake-update:
