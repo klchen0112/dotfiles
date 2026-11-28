@@ -194,9 +194,9 @@ in
         llm-vllm
         #llm-strata
         niri
-        noctalia-shell
+        # noctalia-shell / emacs-twist 是子方面（den.aspects.X.X），
+        # 写在这里没用，靠 klchen 的 roles。
         # stylix
-        emacs-twist
         nix
         nix-github-token
         nix-build-machines

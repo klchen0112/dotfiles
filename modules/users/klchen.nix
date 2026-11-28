@@ -128,6 +128,15 @@ in
       };
     };
 
+    # 这里只放“写进来就生效”的方面：payload 挂在 class 键上
+    # （homeManager / nixos / darwin / user…）。
+    #
+    # 写成 `den.aspects.X.X = {...}` 的则是子方面，只有 host 的
+    # users.klchen.roles 里写了 "X"（经 den.schema.user.includes 的
+    # roleClass forward）才会生效；在这里写 <X> 是空转。
+    # kitty / ghostty / zsh / noctalia-shell 曾经就是这样“看着开了其实没开”
+    # （i12400 的 includes 写了它们，但 programs.ghostty.enable 仍是 false）。
+    # 想让某台机器用，去 modules/hosts/<host>/default.nix 的 roles 里加。
     includes = [
 
       <den/define-user>
@@ -137,48 +146,21 @@ in
     ++ [
       # <hmPlatforms>
       <stylix-home>
-      <python>
-      <java>
       <nushell>
       <bash>
-      <zsh>
       <starship>
       <utils>
       <git>
-      <kitty>
       <ssh>
       <nix-index>
       <nix-home>
-      <emacs-twist>
-      <vscode>
-      <noctalia-shell>
-      <niri-home>
-      <ghostty>
-      <zen>
-      <paneru>
-      <llm-deploy-cuda>
-      <llm-deploy-rocm>
-      <llm-deploy-vulkan>
-      <llm-agents>
       <skill>
-      <inputmethod>
       <k8s>
-      <syncthing>
       <font-home>
-      <aria2>
-      <im>
       <sops-home>
-      <skill>
-      # hermes 默认关闭。要开：把 <hermes> 加回来，或给某个 host 的
-      # users.klchen.roles 加 "hermes"（不要两处同时加）。
-      # <hermes>
-      <pi>
-      <media>
-      <chrome>
-      <dsh>
+      # llm-agents 的 overlay 由 codex / chatgpt / pi 各自带上，不靠 role。
       <codex>
       <org-wiki-mcp>
-      <chatgpt>
       <obsidian>
     ];
   };
