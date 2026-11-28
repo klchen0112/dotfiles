@@ -198,6 +198,7 @@ in
         # stylix
         emacs-twist
         nix
+        nix-github-token
         nix-build-machines
         sops
         keyboard

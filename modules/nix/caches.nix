@@ -44,17 +44,27 @@ let
 
   };
 
+  # GitHub token 由 sops 渲染到 /etc/nix/access-tokens.conf（见 github-token.nix），
+  # 这里只引用路径，明文不进 /nix/store 和 world-readable 的 nix.conf。
+  # 文件不存在时 `!include` 被静默忽略，所以首次激活前也能正常求值。
+  extraOptions = ''
+    !include /etc/nix/access-tokens.conf
+  '';
+
 in
 {
   den.aspects.nix-home.homeManager = {
     nix.settings = nix_settings;
+    nix.extraOptions = extraOptions;
   };
   den.aspects.nix = {
     darwin = {
       nix.settings = nix_settings;
+      nix.extraOptions = extraOptions;
     };
     nixos = { pkgs, ... }: {
       nix.settings = nix_settings;
+      nix.extraOptions = extraOptions;
       programs.nix-ld.enable = true;
       programs.nix-ld.libraries = with pkgs; [
         stdenv.cc.cc

@@ -33,6 +33,7 @@ in
         #k3s-node
         stylix
         nix
+        nix-github-token
         sops
         nix-build-machines
         a99r50.nix-builder
