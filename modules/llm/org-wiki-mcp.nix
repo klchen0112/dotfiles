@@ -22,7 +22,7 @@
         "--pass-environment"
         "--"
         mcp.stdioScript
-        "--server-id=org-wiki-memory"
+        "--server-id=org-wiki"
       ];
       path = lib.makeBinPath [
         pkgs.bash
