@@ -16,6 +16,14 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
+    emacs-skills = {
+      url = "github:xenodium/emacs-skills";
+      flake = false;
+    };
+    ponytail-skills = {
+      url = "github:DietrichGebert/ponytail";
+      flake = false;
+    };
   };
 
   den.aspects.skill.homeManager =
@@ -43,10 +51,29 @@
             idPrefix = "mattpocock";
             filter.maxDepth = 3;
           };
+
+          emacs-skills = {
+            path = inputs.emacs-skills.outPath;
+            subdir = "skills";
+            idPrefix = "emacs-skills";
+            filter.maxDepth = 1;
+          };
+
+          # ponytail 一个主 skill + 5 个命令 skill（review/audit/debt/gain/help）。
+          ponytail = {
+            path = inputs.ponytail-skills.outPath;
+            subdir = "skills";
+            idPrefix = "ponytail";
+            filter.maxDepth = 1;
+          };
         };
 
-        # wondelai 整源照单全收；mattpocock 只装实际用得到的（新增时在这里加 catalog id）。
-        skills.enableAll = [ "wondelai" ];
+        # wondelai / emacs-skills / ponytail 整源照单全收；mattpocock 只装实际用得到的（新增时在这里加 catalog id）。
+        skills.enableAll = [
+          "wondelai"
+          "emacs-skills"
+          "ponytail"
+        ];
         skills.enable = [
           "mattpocock/engineering/code-review"
           "mattpocock/engineering/codebase-design"

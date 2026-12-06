@@ -449,6 +449,22 @@
         "type": "github"
       }
     },
+    "emacs-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1784658101,
+        "narHash": "sha256-ZWikhVPlgTw5TqgXU8pCZSRPvnSAxHCqnqgiZvAuV+8=",
+        "owner": "xenodium",
+        "repo": "emacs-skills",
+        "rev": "a158238bd630ebe68f57fb9caf99e984e757ca4f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "xenodium",
+        "repo": "emacs-skills",
+        "type": "github"
+      }
+    },
     "fast-nix-gc": {
       "inputs": {
         "nix-darwin": [
@@ -1771,6 +1787,22 @@
         "type": "github"
       }
     },
+    "ponytail-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795314718,
+        "narHash": "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=",
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "rev": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "type": "github"
+      }
+    },
     "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
@@ -1837,6 +1869,7 @@
           "emacs-config",
           "emacs-overlay"
         ],
+        "emacs-skills": "emacs-skills",
         "fast-nix-gc": "fast-nix-gc",
         "firefox-addons": "firefox-addons",
         "flake-file": "flake-file",
@@ -1867,6 +1900,7 @@
         "paneru": "paneru",
         "pi-config": "pi-config",
         "pkgs-by-name-for-flake-parts": "pkgs-by-name-for-flake-parts_2",
+        "ponytail-skills": "ponytail-skills",
         "sops-nix": "sops-nix",
         "srvos": "srvos",
         "stylix": "stylix",

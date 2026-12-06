@@ -90,6 +90,10 @@
       };
     };
     emacs-overlay.follows = "emacs-config/emacs-overlay";
+    emacs-skills = {
+      url = "github:xenodium/emacs-skills";
+      flake = false;
+    };
     fast-nix-gc = {
       url = "github:Mic92/fast-nix-gc";
       inputs = {
@@ -195,6 +199,10 @@
       };
     };
     pkgs-by-name-for-flake-parts.url = "github:drupol/pkgs-by-name-for-flake-parts";
+    ponytail-skills = {
+      url = "github:DietrichGebert/ponytail";
+      flake = false;
+    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
