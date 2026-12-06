@@ -12,7 +12,7 @@
   # 那些放在 `den.aspects.<user>.provides.to-hosts`（见 modules/users/klchen.nix），
   # 只会落到真正有这个用户的 host 上。
   den.default.nixos = {
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
     programs.dconf.enable = true;
     time.timeZone = "Asia/Shanghai";
     imports = [
@@ -43,7 +43,7 @@
   };
 
   den.default.homeManager = {
-    home.stateVersion = "26.05";
+    home.stateVersion = "26.11";
   };
   den.default.darwin = {
     system.stateVersion = 6;
