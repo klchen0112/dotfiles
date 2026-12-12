@@ -24,6 +24,10 @@
       url = "github:DietrichGebert/ponytail";
       flake = false;
     };
+    archify-skills = {
+      url = "github:tt-a1i/archify";
+      flake = false;
+    };
   };
 
   den.aspects.skill.homeManager =
@@ -66,13 +70,22 @@
             idPrefix = "ponytail";
             filter.maxDepth = 1;
           };
+
+          # archify 主 skill + archify-pr 配套 skill（跳过仓库内部 .agents/skills）。
+          archify = {
+            path = inputs.archify-skills.outPath;
+            subdir = ".";
+            idPrefix = "archify";
+            filter.maxDepth = 1;
+          };
         };
 
-        # wondelai / emacs-skills / ponytail 整源照单全收；mattpocock 只装实际用得到的（新增时在这里加 catalog id）。
+        # wondelai / emacs-skills / ponytail / archify 整源照单全收；mattpocock 只装实际用得到的（新增时在这里加 catalog id）。
         skills.enableAll = [
           "wondelai"
           "emacs-skills"
           "ponytail"
+          "archify"
         ];
         skills.enable = [
           "mattpocock/engineering/code-review"

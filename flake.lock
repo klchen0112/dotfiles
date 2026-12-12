@@ -20,6 +20,22 @@
         "type": "github"
       }
     },
+    "archify-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797004646,
+        "narHash": "sha256-SoAtAcsSjn94cOKLTjeI7ZiNDkH3FKgDn5y0PGPspJs=",
+        "owner": "tt-a1i",
+        "repo": "archify",
+        "rev": "fed0c6a4145d57686add028ea8a6c495cec0cdc1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tt-a1i",
+        "repo": "archify",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -1856,6 +1872,7 @@
     "root": {
       "inputs": {
         "agent-skills-nix": "agent-skills-nix",
+        "archify-skills": "archify-skills",
         "brew-nix": "brew-nix",
         "chinese-fonts-overlay": "chinese-fonts-overlay",
         "darwin": "darwin",
