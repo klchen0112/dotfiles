@@ -17,6 +17,7 @@
         htop = "btop";
         # psg = "ps aux | rg -v rg | rg -i -e VSZ -e";
         e = "emacsclient -nc";
+        et = "emacsclient -t";
         E = "emacs -nw";
         grep = "rg";
         cat = "bat";
