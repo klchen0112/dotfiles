@@ -90,6 +90,7 @@
         ];
         imports = [ inputs.pi-config.homeModules.default ];
         my.pi.package = pkgs.llm-agents.pi;
+        programs.agent-skills.targets.pi.enable = true;
 
         sops.secrets.${authSecret} = lib.mkIf config.my.pi.enable {
           sopsFile = authFile;
