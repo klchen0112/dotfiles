@@ -182,10 +182,11 @@ in
       <media>
       <chrome>
       <dsh>
-      <codex>
+ #     <codex>
       <org-wiki-mcp>
-      <chatgpt>
-      <obsidian>
+  #    <chatgpt>
+#      <obsidian>
+      <google>
     ];
   };
 }

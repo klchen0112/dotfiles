@@ -30,7 +30,8 @@ in
         "game"
         "pi"
         "chrome"
-        "dsh"
+#        "dsh"
+        "google"
       ];
     };
     users.root = { };
