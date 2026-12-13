@@ -47,8 +47,34 @@
       };
       programs.zen-browser.setAsDefaultBrowser = true;
 
+      xdg.configFile."tridactyl/tridactylrc".text = ''
+        " Engrammer Meow normal-mode movement: d up, t/n down, h/s left/right.
+        unbind j
+        unbind k
+        unbind l
+        bind d scrollline -10
+        bind t scrollline 10
+        bind n scrollline 10
+        bind h scrollpx -50
+        bind s scrollpx 50
+        bind D scrollpage -0.5
+        bind T scrollpage 0.5
+        bind N scrollpage 0.5
+        bind H back
+        bind S forward
+
+        " Move the displaced Tridactyl commands under the Meow space leader.
+        bind <Space>d tabclose
+        bind <Space>D js tri.excmds.composite('tabprev;', 'tabclose #')
+        bind <Space>t fillcmdline tabopen
+        bind <Space>T current_url tabopen
+        bind <Space>s fillcmdline open search
+        bind <Space>S fillcmdline tabopen search
+      '';
+
       programs.zen-browser = {
         enable = true;
+        nativeMessagingHosts = [ pkgs.tridactyl-native ];
         policies = {
           AutofillAddressEnabled = true;
           AutofillCreditCardEnabled = false;
