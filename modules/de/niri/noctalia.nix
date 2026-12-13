@@ -72,6 +72,14 @@
       programs.noctalia = {
         enable = true;
         systemd.enable = true;
+        settings.bar.default.start = [
+          "launcher"
+          "wallpaper"
+          "workspaces"
+          "taskbar"
+          "active_window"
+        ];
+        settings.widget.taskbar.only_active_workspace = true;
       };
     };
 
