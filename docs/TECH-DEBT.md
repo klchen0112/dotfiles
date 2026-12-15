@@ -1,0 +1,41 @@
+# Technical Debt
+
+## Debt Ledger
+以下 13 项均为 Phase 1 实测/静态排查确认的既有缺陷或怪癖，按 `working-with-legacy-code` 原则在 Phase 1 **原样锁定并建账**（不在 Phase 1 顺手修改），后续在对应阶段以独立 commit 逐项消除。
+
+| Item | Location | Type | Risk | Effort | Priority | Status |
+|---|---|---|---|---|---|---|
+| 1. `a99r50` 上 `flatpak` 静默失效（实测 `hm.flatpak = false`：主机 `includes` 写入 `flatpak`，但模块只定义了 `.homeManager`） | [flatpak/default.nix](file:///home/klchen/dotfiles/modules/flatpak/default.nix#L6), [a99r50/default.nix](file:///home/klchen/dotfiles/modules/hosts/a99r50/default.nix#L190) | Bug / Boundary | Medium | S | P1 | open（Phase 2，agent + user） |
+| 2. `mbp-m1` 远程 Linux 构建器平台错求值为 `aarch64-darwin`（`a99r50` 与 `i12400` 的 `nix-builder` 使用调用端 `hostPlatform.system`） | [a99r50/default.nix](file:///home/klchen/dotfiles/modules/hosts/a99r50/default.nix#L174), [i12400/default.nix](file:///home/klchen/dotfiles/modules/hosts/i12400/default.nix#L49) | Bug | High | S | P1 | open（Phase 4，agent） |
+| 3. `a2700` 与 `i12400` 的 `my-btrfs-backup` 回滚脚本缺失 `btrfs subvolume delete -R`（与 `a99r50`/`init` 修复漂移，嵌套子卷会导致回滚静默失败） | [a2700/disko.nix](file:///home/klchen/dotfiles/modules/hosts/a2700/disko.nix#L47), [i12400/disko.nix](file:///home/klchen/dotfiles/modules/hosts/i12400/disko.nix#L47) | Bug / DRY Drift | High | S | P1 | open（Phase 3，agent） |
+| 4. 4 份 `disko.nix` 在 `subvolumes."/swap"` 与外层 `content.swap` 重复声明 `swapfile`；且 `init-base` 绑定磁盘使 `initIso` 需用 6 处 `mkForce` 与假 `/persist` 占位反向抵消 | [init/disko.nix](file:///home/klchen/dotfiles/modules/hosts/init/disko.nix#L12), [init/default.nix](file:///home/klchen/dotfiles/modules/hosts/init/default.nix#L99-L114), [a99r50/disko.nix](file:///home/klchen/dotfiles/modules/hosts/a99r50/disko.nix#L174-L185) | Architecture / DRY | Medium | M | P1 | open（Phase 2–3，agent） |
+| 5. `a99r50` NixOS 环境变量拼写错 `"LIBVA_RIVER_NAME"`（漏了 `D`），且与 `niri-home` 重复声明 Wayland/NVIDIA 变量 | [niri/default.nix](file:///home/klchen/dotfiles/modules/de/niri/default.nix#L23) | Bug | Medium | XS | P2 | open（Phase 4，agent） |
+| 6. SSH `ControlPath` 缺少端口标识（`%r@%h` 改为 `%C` 或含 `%p`）且未声明创建 0700 的 `.ssh/cm` 目录 | [ssh/default.nix](file:///home/klchen/dotfiles/modules/ssh/default.nix#L28) | Bug / Ops | Medium | XS | P2 | open（Phase 4，agent） |
+| 7. `extra-substituters` 与 `extra-trusted-public-keys` 均重复声明两次 `cuda-maintainers.cachix.org` 及公钥 | [caches.nix](file:///home/klchen/dotfiles/modules/nix/caches.nix#L29-L42) | Config Smell | Low | XS | P2 | open（Phase 4，agent） |
+| 8. 极简/服务器主机（`initIso`、`init`、`sanjiao`）无条件拉入 `org-wiki-mcp` 常驻守护进程、99 个 AI skills + `bun` 与 59 个 HM 包 | [klchen.nix](file:///home/klchen/dotfiles/modules/users/klchen.nix#L138-L190), [org-wiki-mcp.nix](file:///home/klchen/dotfiles/modules/llm/org-wiki-mcp.nix#L8), [skill/default.nix](file:///home/klchen/dotfiles/modules/llm/skill/default.nix#L33) | Architecture / Bloat | Medium | M | P1 | open（Phase 2，agent + user） |
+| 9. Role/Include/组名漂移：`chatgpt` 留于 host roles 但 `<chatgpt>` 已注释；`dsh` 留于 `a99r50` host roles；`game`/`emacs-twist`/`noctalia-shell` 跨层误放；`init` 的 `AllowUsers` 重复；各机 `klchenGroups` 重复 `wheel`/`networkmanager` 并带 `hermes` 组；`home.username` 含前导空格 `" klchen"` | [klchen.nix](file:///home/klchen/dotfiles/modules/users/klchen.nix#L48-L77), [a99r50/default.nix](file:///home/klchen/dotfiles/modules/hosts/a99r50/default.nix#L8-L35), [mbp-m1/default.nix](file:///home/klchen/dotfiles/modules/hosts/mbp-m1/default.nix#L31), [init/default.nix](file:///home/klchen/dotfiles/modules/hosts/init/default.nix#L51) | Config Drift | Medium | M | P1 | open（Phase 2 & 4，agent） |
+| 10. 6 台可离线 NixOS 主机求值共产生 12 条警告（Stylix 版本不匹配 ×9、未使用 `graphify` 的 `__structuredAttrs` ×1、废弃 `nvtopPackages.nvidia`/`amd` ×2） | [stylix/default.nix](file:///home/klchen/dotfiles/modules/stylix/default.nix), [graphify/package.nix](file:///home/klchen/dotfiles/pkgs/by-name/graphify/package.nix#L8), [llm/vllm.nix](file:///home/klchen/dotfiles/modules/llm/vllm.nix#L106), [llm/default.nix](file:///home/klchen/dotfiles/modules/llm/default.nix#L58), [i12400/default.nix](file:///home/klchen/dotfiles/modules/hosts/i12400/default.nix#L83) | Warning / Deprecation | Low | S | P2 | open（Phase 3–4，agent） |
+| 11. Hermes 激活脚本 `hermesEnvAfterSops` 不遵守 `dry-run`（仅 `install` 带 `$DRY_RUN_CMD`，重定向 `>>` 仍修改 `.env`，且缺原子写入） | [hermes-agent.nix](file:///home/klchen/dotfiles/modules/llm/hermes-agent.nix#L48-L56) | Bug / Activation | High | S | P1 | open（Phase 4 / Phase 7，agent） |
+| 12. 磁盘脚本安全校验缺失：`iso-burn.sh` 用 `|| true` 忽略卸载失败且放行分区路径；`create-subvolumes.sh` 缺 `subvolid=5` 与来源校验且写固定测试文件名 | [iso-burn.sh](file:///home/klchen/dotfiles/scripts/iso-burn.sh#L33-L47), [create-subvolumes.sh](file:///home/klchen/dotfiles/scripts/create-subvolumes.sh#L55-L121) | Reliability / Safety | High | M | P1 | open（Phase 7，agent） |
+| 13. 工具链与文档脱节：本机 `/etc/nix/access-tokens.conf` 过期报 401（阻断未缓存 GitHub tarball）；`Justfile` 中 `lint` 改文件/`disko/latest` 未锁定/`gen` 路径不存在/`deploy --skip-checks`；`devshell.nix` 缺 pre-commit hook 与 `deploy-rs`；`README.org` 过时 | [Justfile](file:///home/klchen/dotfiles/Justfile#L12-L72), [devshell.nix](file:///home/klchen/dotfiles/modules/devshell.nix#L29-L54), [fmt.nix](file:///home/klchen/dotfiles/modules/fmt.nix#L23-L51), [README.org](file:///home/klchen/dotfiles/README.org#L16-L163) | Tooling / Docs | Medium | M | P2 | open（Phase 8 + user `just switch`） |
+
+## Smell Inventory
+以下结构坏味道将在 Phase 2–4 中逐项命名并治理（Phase 1 先建账）：
+
+| Smell | Location | Refactoring | Status |
+|---|---|---|---|
+| 双开关（`klchen.nix` `includes` + host `roles`）导致信息泄漏与双处同步负担 | [den.nix](file:///home/klchen/dotfiles/modules/den.nix#L16-L24), [klchen.nix](file:///home/klchen/dotfiles/modules/users/klchen.nix#L131-L190), `modules/hosts/*` | 收敛为单一真源（Phase 2） | open |
+| 0 引用的 `hmPlatforms` 转发层与 user 作用域空转 `mutual-provider` | [den.nix](file:///home/klchen/dotfiles/modules/den.nix#L25-L42) | 删除死转发代码（Phase 2–3） | open |
+| 4 份高度重复的 `disko.nix`（合计 720 行） | `modules/hosts/{a99r50,a2700,i12400,init}/disko.nix` | 抽取参数化 Btrfs + Impermanence 模板函数（Phase 3） | open |
+| `import-tree` 无差别加载大量未引用/破损旧模块及 0 引用本地包 | `modules/de/*`, `modules/lang/*`, `modules/k8s/*`, `modules/editor/emacs/default.nix`, `modules/darwin/default.nix`, `config.nix`, `pkgs/by-name/*` | 保守清理确认破损/废弃文件，其余隔离或按需保留（Phase 3） | open |
+| 多台主机重复声明 `defaults.nix` 基线选项及冗余 `klchen = { };` | `modules/hosts/{a99r50,a2700,i12400,sanjiao,wsl}/default.nix` | 移除冗余覆写与空块（Phase 4） | open |
+| `modules/llm/` 混放本地推理服务、Agent CLI、命令式 activation 脚本与 Skills | `modules/llm/*` | 按演进职责拆分目录或梳理边界，补齐推理服务容错（Phase 3 / Phase 7） | open |
+
+## Sprout / Wrap Register
+- [check-characterization.sh](file:///home/klchen/dotfiles/scripts/check-characterization.sh)：在现有模块图之外以“外接特征求值探测脚本”方式建立零侵入安全网（不修改任何生产 `.nix` 模块）。Phase 8 将评估把核心求值断言正式并入 `Justfile` / `flake.checks`。
+
+## Debt Budget & Broken-Windows Policy
+- **待 Phase 8 与用户最终敲定**：在本优化旅程期间约定“单阶段只做单一类型的提交”——结构重构、Bug 修复与性能优化严格拆分提交，不在结构提交中顺手改行为。
+
+## Adopted Conventions
+1. **先锁定后修改（Cover & Modify，Phase 1 约定）**：Phase 2–4 对核心模块做任何结构调整前，必须先运行 `bash scripts/check-characterization.sh` 验证黄金快照；结构提交与行为修复提交严格分离，新发现的既有 Bug 先原样锁定并登记到 `TECH-DEBT.md`。
