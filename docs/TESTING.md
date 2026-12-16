@@ -10,8 +10,8 @@
    - **定向行为/Bug 修复（Phase 4 / Phase 7）**：每步独立提交，并在更新对应快照字段后复核其他主机零漂移。
 4. **目标构建与实机验证**：对核心代表主机（如 `a99r50`、`initIso`）执行按需构建或真机 `just switch`。
 
-- **Benchmark / 度量基准工具**：[check-characterization.sh](file:///home/klchen/dotfiles/scripts/check-characterization.sh)（`nix eval --offline`）、`nix build --offline --no-link .#checks.x86_64-linux.check-flake-file`、`nix path-info -Sh`。
-- **Legacy 安全网评分**：Phase 1 前为 **3 / 10**；建立本黄金快照安全网后达到 **8 / 10**（待补全 Backlog 与接入 CI 门禁后目标 **9 / 10+**）。
+- **Benchmark / 度量基准工具**：`just test`（[test-scripts.sh](file:///home/klchen/dotfiles/scripts/test-scripts.sh) + [check-characterization.sh](file:///home/klchen/dotfiles/scripts/check-characterization.sh)）、`just lint`（只读沙箱 `checks.<sys>.treefmt` + `shellcheck`）、`nix build --offline --no-link .#checks.x86_64-linux.check-flake-file`、`nix path-info -Sh`。
+- **Legacy 安全网评分**：Phase 1 前为 **3 / 10**；Phase 1 建立黄金快照后为 **8 / 10**；Phase 7–8 补齐 11 项脚本安全模拟测试、零告警门禁与 `Justfile` 只读 lint / 部署前卡点后达到 **9 / 10**（剩余边界为物理真机磁盘/GPU 容器启动实操、`wsl-nixos` 待本机刷新 token 与 `mbp-m1` HM 实机验证）。
 
 ## Safety Net Map
 | Module | Pinned behaviors | Test files | Gaps |
@@ -29,6 +29,9 @@
 - [x] [hermes-agent.nix](file:///home/klchen/dotfiles/modules/llm/agents/hermes-agent.nix) `hermesEnvAfterSops` 激活脚本测试：覆盖 `dry-run` 零写入、幂等覆盖与预替换失败保留旧 `.env` (done in Phase 7 via [test-scripts.sh](file:///home/klchen/dotfiles/scripts/test-scripts.sh))
 
 ## CI Gates
-- **仓库现有 `checks.x86_64-linux`**：`check-flake-file`（已验证通过）、`pre-commit`、`treefmt`（当前 `Justfile` 的 `deploy` 使用 `--skip-checks`，`lint` 直接改写文件且本地 `devShell` 未串联 hook）。
-- **Phase 1 / 7 本地护栏**：每次提交前必须执行 `bash scripts/test-scripts.sh`（11 项脚本安全模拟）与 `bash scripts/check-characterization.sh`（黄金快照 + `check-flake-file`）；在 Phase 8 接入 `Justfile` 与标准提交流程。
-- **Phase 4 新增零告警门禁**：6 台可离线 NixOS 主机（`a99r50`、`a2700`、`i12400`、`sanjiao`、`init`、`initIso` + `isoImage`）与 `darwinConfigurations.mbp-m1` 求值 stderr 中的 `evaluation warning:` 数量必须保持 **`0`**。
+- **仓库现有 `checks.x86_64-linux`**：`check-flake-file`（PASS）、`treefmt`（只读沙箱检查已通过，退出码 0）、`pre-commit`（可按需手动运行；[devshell.nix](file:///home/klchen/dotfiles/modules/devshell.nix) 为免拉入 Python 闭包保持轻量化，直接提供 `just`/`jq`/`shellcheck`/`nixfmt`/`deploy-rs`）。
+- **Phase 8 闭环 `Justfile` 门禁**：
+  - `just test`：串行执行 `bash scripts/test-scripts.sh`（11 项模拟测试）与 `bash scripts/check-characterization.sh`（黄金快照 + `check-flake-file`）。
+  - `just lint`：只读执行 `.#checks.<system>.treefmt` 与 `shellcheck scripts/*.sh`（绝不改写文件）；显式排版使用 `just fmt`。
+  - `just deploy`：部署前强制执行 `just test` 拦截回归（另备 `just deploy-strict` 供全量远端 flake 检查）。
+- **零告警门禁**：6 台可离线 NixOS 主机（`a99r50`、`a2700`、`i12400`、`sanjiao`、`init`、`initIso` + `isoImage`）、`darwinConfigurations.mbp-m1` 与 `devShells.x86_64-linux.default` 求值 stderr 中的 `evaluation warning:` 数量保持 **`0`**。

@@ -17,7 +17,7 @@
 | 10. 6 台可离线 NixOS 主机求值共产生 12 条警告（Stylix 版本不匹配 ×9、未使用 `graphify` 的 `__structuredAttrs` ×1、废弃 `nvtopPackages.nvidia`/`amd` ×2） | [stylix/base.nix](file:///home/klchen/dotfiles/modules/stylix/base.nix#L53-L58), [vllm.nix](file:///home/klchen/dotfiles/modules/llm/serving/vllm.nix#L109-L111), [llama-cpp.nix](file:///home/klchen/dotfiles/modules/llm/serving/llama-cpp.nix), [i12400/default.nix](file:///home/klchen/dotfiles/modules/hosts/i12400/default.nix#L74-L78) | Warning / Deprecation | Low | S | P2 | done（Phase 4，2026-12-16：替换为 `nvtop` 并配置 `stylix.enableReleaseChecks = false`，6 台主机实测告警 `12 -> 0`） |
 | 11. Hermes 激活脚本 `hermesEnvAfterSops` 不遵守 `dry-run`（仅 `install` 带 `$DRY_RUN_CMD`，重定向 `>>` 仍修改 `.env`，且缺原子写入） | [hermes-agent.nix](file:///home/klchen/dotfiles/modules/llm/agents/hermes-agent.nix#L38-L71) | Bug / Activation | High | S | P1 | done（Phase 4，2026-12-16：改为 `writeShellScript` 原子 `mktemp`/`mv` 并受 `run` `$DRY_RUN_CMD` 控制；自动化测试脚本保留至 Phase 7） |
 | 12. 磁盘脚本安全校验缺失：`iso-burn.sh` 用 `|| true` 忽略卸载失败且放行分区路径；`create-subvolumes.sh` 缺 `subvolid=5` 与来源校验且写固定测试文件名 | [iso-burn.sh](file:///home/klchen/dotfiles/scripts/iso-burn.sh#L33-L110), [create-subvolumes.sh](file:///home/klchen/dotfiles/scripts/create-subvolumes.sh#L48-L168) | Reliability / Safety | High | M | P1 | done（Phase 7，2026-12-17：已完成整盘/系统挂载点/严格卸载、`subvolid=5`/`findmnt` 来源与 `mktemp` 加固，并建立 11 项模拟测试 [test-scripts.sh](file:///home/klchen/dotfiles/scripts/test-scripts.sh)） |
-| 13. 工具链与文档脱节：本机 `/etc/nix/access-tokens.conf` 过期报 401（阻断未缓存 GitHub tarball）；`Justfile` 中 `lint` 改文件/`disko/latest` 未锁定/`gen` 路径不存在/`deploy --skip-checks`；`devshell.nix` 缺 pre-commit hook 与 `deploy-rs`；`README.org` 过时 | [Justfile](file:///home/klchen/dotfiles/Justfile#L12-L72), [devshell.nix](file:///home/klchen/dotfiles/modules/devshell.nix#L29-L54), [fmt.nix](file:///home/klchen/dotfiles/modules/fmt.nix#L23-L51), [README.org](file:///home/klchen/dotfiles/README.org#L16-L163) | Tooling / Docs | Medium | M | P2 | open（Phase 8 + user `just switch`） |
+| 13. 工具链与文档脱节：本机 `/etc/nix/access-tokens.conf` 过期报 401（阻断未缓存 GitHub tarball）；`Justfile` 中 `lint` 改文件/`disko/latest` 未锁定/`gen` 路径不存在/`deploy --skip-checks`；`devshell.nix` 缺 `deploy-rs` 与嵌套列表告警；`README.org` 过时 | [Justfile](file:///home/klchen/dotfiles/Justfile#L12-L89), [devshell.nix](file:///home/klchen/dotfiles/modules/devshell.nix#L25-L60), [fmt.nix](file:///home/klchen/dotfiles/modules/fmt.nix#L23-L54), [README.org](file:///home/klchen/dotfiles/README.org) | Tooling / Docs | Medium | M | P2 | done（Phase 8，2026-12-17：已完成 `devshell.nix`、`fmt.nix`、`Justfile` 与 `README.org` 闭环；仅余本机过期 `/etc/nix/access-tokens.conf` 待用户 `just switch` 刷新） |
 
 ## Smell Inventory
 以下结构坏味道将在 Phase 2–4 中逐项命名并治理（Phase 1 先建账）：
@@ -35,7 +35,11 @@
 - [check-characterization.sh](file:///home/klchen/dotfiles/scripts/check-characterization.sh)：在现有模块图之外以“外接特征求值探测脚本”方式建立零侵入安全网（不修改任何生产 `.nix` 模块）。Phase 8 将评估把核心求值断言正式并入 `Justfile` / `flake.checks`。
 
 ## Debt Budget & Broken-Windows Policy
-- **待 Phase 8 与用户最终敲定**：在本优化旅程期间约定“单阶段只做单一类型的提交”——结构重构、Bug 修复与性能优化严格拆分提交，不在结构提交中顺手改行为。
+1. **零告警预算（Zero-Warning Budget）**：6 台可离线 NixOS 主机、`initIso.isoImage`、`mbp-m1` 及 `devShells.default` 的求值 stderr `evaluation warning:` 总数严格限制为 **`0`**，发现即修，禁止带告警合入。
+2. **只读验证与零隐式修改原则**：格式化验证统一使用只读沙箱命令 `just lint`（绝不静默改写工作树）；修改仓库代码提交前及执行 `just deploy` 前，必须通过 `just test`（`test-scripts.sh` + `check-characterization.sh`）。
+3. **单一关注点原子提交（Stop Broken Windows）**：结构重构（`diff=0`）、Bug 修复、格式化对齐（`style(fmt):`）与新增功能必须拆分为独立提交；若为调整结构先锁定旧缺陷，立即登记入本台账而不在同一提交里顺手掩盖或混合修改。
+4. **死代码隔离而非就地堆积（`archive/`）**：暂时停用但需保留参考的模块/本地包统一迁出 `import-tree` 与 `pkgs-by-name` 求值路径进入 `archive/`，确认无用则直接删除。
+5. **周期性清理节奏**：每月 `nixpkgs-weekly` 升级或新增主机时顺手复核本台账并运行 `just test && just lint`，防止 `TECH-DEBT.md` 积灰或规则退化。
 
 ## Adopted Conventions
 1. **先锁定后修改（Cover & Modify，Phase 1 约定）**：Phase 2–4 对核心模块做任何结构调整前，必须先运行 `bash scripts/check-characterization.sh` 验证黄金快照；结构提交与行为修复提交严格分离，新发现的既有 Bug 先原样锁定并登记到 `TECH-DEBT.md`。
@@ -43,5 +47,7 @@
 3. **归档隔离（`archive/`，Phase 3 约定）**：暂时停用但需保留参考的历史模块/本地包移入 `archive/modules/` 或 `archive/pkgs/by-name/`（已在 [fmt.nix](file:///home/klchen/dotfiles/modules/fmt.nix) 排除扫描），避免被 `import-tree` 与 `pkgs-by-name` 无条件求值。
 4. **`modules/llm/` 分域与去重 overlay（Phase 3 约定）**：系统级/容器推理定义放在 `modules/llm/serving/`，用户级 Agent CLI / Skills / MCP 放在 `modules/llm/agents/`；共享 `llm-agents` overlay 统一通过 `den.aspects.llm-agents`（带 `key = "dotfiles/llm-agents-hm"` 模块去重）由各 agent aspect 显式 `includes`，禁止在多个 agent 文件中各自复制 `nixpkgs.overlays`。
 5. **跨平台远程构建器显式声明 `system`（Phase 4 约定）**：被 Darwin 或其他异构架构引入的 `nix-builder` aspect 必须硬编码构建机自身平台（如 `system = "x86_64-linux"`），禁止写调用端 `pkgs.stdenv.hostPlatform.system`。
-6. **求值零告警门禁（Phase 4 约定）**：核心 NixOS/Darwin 目标求值 stderr 中的 `evaluation warning:` 计数必须保持 `0`（已集成至 [TESTING.md](file:///home/klchen/dotfiles/docs/TESTING.md) `## CI Gates`）。
+6. **求值零告警门禁（Phase 4 / 8 约定）**：核心 NixOS/Darwin 目标及 `devShells.default` 求值 stderr 中的 `evaluation warning:` 计数必须保持 `0`（已集成至 [TESTING.md](file:///home/klchen/dotfiles/docs/TESTING.md) `## CI Gates`）。
 7. **激活脚本遵循 `dry-run` 与原子写入（Phase 4 约定）**：Home Manager `home.activation` 中需要写入配置或 `.env` 的脚本必须封装并通过 `run ...`（或 `$DRY_RUN_CMD`）调用，且写文件采用同目录 `mktemp` + `chmod` + `mv -f` 原子替换。
+8. **工具链与只读验证纪律（Phase 8 约定）**：[Justfile](file:///home/klchen/dotfiles/Justfile) 中 `just lint` 走只读沙箱 `checks.<sys>.treefmt` + `shellcheck scripts/*.sh`，显式改写文件使用 `just fmt`；`disko-install` 通过 `--inputs-from . 'disko#disko-install'` 锁定版本；`just deploy` 前置强制 `just test`；[devshell.nix](file:///home/klchen/dotfiles/modules/devshell.nix) 保持轻量化（带 `jq`/`shellcheck`/`nixfmt`/`deploy-rs.deploy-rs`）且不拉入重型 Python `pre-commit` 运行时。
+9. **外部状态依赖服务韧性与危险脚本防护（Phase 7 约定）**：所有依赖外部模型/密钥文件的 systemd（或 user）推理服务必须声明 `ConditionPathExists` + `StartLimitIntervalSec = 300`/`StartLimitBurst = 5`；任何破坏性磁盘或 Btrfs 脚本必须校验规范整盘路径、拒收关键系统挂载点与缺失 `subvolid=5`、严禁吞掉 `umount` 失败，并随同提供离线 mock 测试（[test-scripts.sh](file:///home/klchen/dotfiles/scripts/test-scripts.sh)）。

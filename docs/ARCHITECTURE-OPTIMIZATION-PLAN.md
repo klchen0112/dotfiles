@@ -30,7 +30,7 @@
 | 5 | system-design | done | PERFORMANCE.md, ARCHITECTURE.md | 2026-12-16 |
 | 6 | ddia-systems | skipped: 本仓库为 Nix 声明式配置，无数据库/存储引擎/事务隔离层 | ARCHITECTURE.md, PERFORMANCE.md | 2026-12-16 |
 | 7 | release-it | done | RELIABILITY.md | 2026-12-17 |
-| 8 | pragmatic-programmer | pending | PERFORMANCE.md, TECH-DEBT.md, TESTING.md | |
+| 8 | pragmatic-programmer | done | PERFORMANCE.md, TECH-DEBT.md, TESTING.md | 2026-12-17 |
 Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reason> · skipped: <reason>
 A phase parked at `awaiting-evidence` carries a Next Actions row naming the evidence owed, its owner,
 and the date — otherwise the next session cannot tell what it is waiting for.
@@ -52,10 +52,11 @@ and the date — otherwise the next session cannot tell what it is waiting for.
 | 2026-12-16 | Phase 4 | P4-D1=1, P4-D2=1, P4-D3=1, P4-D4=1, P4-D5=1（详见 `TECH-DEBT.md` 与 `TESTING.md`） | 归位 `google.nix` 与清理各主机重复基线；修复 `#2` 远程构建平台、`#6` SSH `ControlPath`、`#7` 重复缓存、`#9` 漂移、`#11` Hermes `dry-run`/原子写入；通过 `nvtop` 与 `enableReleaseChecks = false` 将 `#10` 求值告警降为 `0` |
 | 2026-12-16 | Phase 5 | 移除 `pkgs.nix` `perSystem` CUDA/死 overlay；删 4 个零消费 input 与收敛纯元依赖 `follows`；`emacs-twist`（~19.7s）保留在上游 `.emacs.d`（System Design 评分 `5/10 -> 9/10`） | 消融证实主瓶颈在 `.emacs.d` 上游求值（占桌面 HM 约八成），本仓通过保缓存收敛把 `flake.lock` 重复节点 `37 -> 19`、零漂移提速无桌面节点 `~21.8%` |
 | 2026-12-17 | Phase 7 | 加固 `iso-burn.sh` 与 `create-subvolumes.sh`（`#12`）、补齐 11 项离线模拟测试 `scripts/test-scripts.sh`，并为 `vllm`/`strata`/`llama-cpp` 推理服务增加 `ConditionPathExists` 与 `StartLimitBurst` 熔断（`release-it` 评分 `4/10 -> 8.5/10`） | 在不改变现有正常推理服务行为与跨主机快照的前提下，消除误写系统盘/无 `subvolid=5`/忽略 `umount` 失败隐患并防止缺模型时的无限重启风暴 |
+| 2026-12-17 | Phase 8 | 完成 `#13` 工具链与文档闭环：修复 `devshell.nix` 嵌套列表告警并加入 `jq`/`shellcheck`/`nixfmt`/`deploy-rs`、加固 `fmt.nix` 与 `Justfile`（只读 `lint` / `test` 门禁 / `--inputs-from` 锁定 `disko` / `gen` 新路径 / `deploy` 前置检查）、统一既有 5 文件格式、重写 `README.org` 并确立 `TECH-DEBT.md` 零告警与损坏即修治理纪律（`pragmatic-programmer` 评分 `4/10 -> 9/10`） | 让安全检查、只读 linting、文档与新主机脚手架真正变成日常低摩擦护栏，避免在 `devShell` 拉入重型 Python `pre-commit` 闭包的前提下保持全仓库 8 目标求值零告警与 `treefmt` 一次通过 |
 
 ## Next Actions
-- [ ] 进入 Phase 8（`pragmatic-programmer`）：修复 `#13`（`devshell.nix` 嵌套列表告警 + `pre-commit`、`fmt.nix`、`Justfile` 只读 lint/锁定 `disko`/真实 `gen` 路径/deploy 前置校验）、重写过时 `README.org` 并闭环 `PERFORMANCE.md`/`TECH-DEBT.md`/`TESTING.md` 最终门禁与治理政策 (agent, 2026-12-17)
-- [ ] 上游 `.emacs.d` 按需优化或锁定 `emacs-twist` 求解以将 `a99r50` 求值进一步压至 `≤ 25s` (user, optional)
-- [ ] 在下次 switch/重启并确认 `swapon --show` 只剩 `/.swapvol/swapfile` 后，手动 `sudo rm /partition-root/swapfile` 回收旧重复 swapfile 磁盘空间 (`a99r50` 48G / `a2700`/`i12400` 32G) (user, optional)
-- [ ] 按需为 `i12400` 开启 AMD Wayland 桌面（仅需在主机侧取消注释 `niri` 与 `linux-desktop-home`） (user, optional)
-- [ ] 用户侧在方便时执行 `just switch` 刷新 `/etc/nix/access-tokens.conf`，以便后续补齐 `wsl-nixos` 快照 (user, TBD)
+- [ ] 用户侧在方便时执行 `just switch` 刷新 `/etc/nix/access-tokens.conf`，再顺手补充 `wsl-nixos` 到特征快照（消除唯一本地 GitHub 401 阻断） (user, optional)
+- [ ] 用户侧在下次 `just switch` / 重启并确认 `swapon --show` 只剩 `/.swapvol/swapfile` 后，手动执行 `sudo rm /partition-root/swapfile` 回收旧重复 swapfile 磁盘空间（`a99r50` 48G / `a2700` & `i12400` 32G） (user, optional)
+- [ ] 按需为 `i12400` 开启 AMD Wayland 桌面（仅需在 [i12400/default.nix](file:///home/klchen/dotfiles/modules/hosts/i12400/default.nix) 中取消注释 `niri` 与 `linux-desktop-home`） (user, optional)
+- [ ] 如后续需要将 `a99r50` 离线求值耗时从 ~30s 进一步压至 `≤ 25s`，可赴上游 [emacs-config](https://github.com/klchen0112/.emacs.d) 优化或预锁定 `emacs-twist` (user, optional)
+- [ ] 如需补全 Darwin User 层快照，在 `mbp-m1` macOS 实机上运行离线 HM 求值并扩展 [check-characterization.sh](file:///home/klchen/dotfiles/scripts/check-characterization.sh) (user, optional)
