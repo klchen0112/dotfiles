@@ -27,7 +27,7 @@
 | 2 | clean-architecture | done | ARCHITECTURE.md | 2026-12-16 |
 | 3 | software-design-philosophy | done | TECH-DEBT.md | 2026-12-16 |
 | 4 | refactoring-patterns | done | TECH-DEBT.md, TESTING.md | 2026-12-16 |
-| 5 | system-design | pending | PERFORMANCE.md, ARCHITECTURE.md | |
+| 5 | system-design | done | PERFORMANCE.md, ARCHITECTURE.md | 2026-12-16 |
 | 6 | ddia-systems | skipped: 本仓库为 Nix 声明式配置，无数据库/存储引擎/事务隔离层 | ARCHITECTURE.md, PERFORMANCE.md | 2026-12-16 |
 | 7 | release-it | pending | RELIABILITY.md | |
 | 8 | pragmatic-programmer | pending | PERFORMANCE.md, TECH-DEBT.md, TESTING.md | |
@@ -50,9 +50,11 @@ and the date — otherwise the next session cannot tell what it is waiting for.
 | 2026-12-16 | Phase 2 | 桌面与 GPU 解耦：`niri` 剥离 NVIDIA 变量，抽取 GPU 无关 `linux-desktop-home` 供 `a99r50` 与 AMD `i12400` 共享 | 消除 `niri` 对 NVIDIA 硬件的隐式耦合及 `LIBVA_RIVER_NAME` 拼写错，`i12400` 保持当前等价并可两行启用 AMD Wayland 桌面 |
 | 2026-12-16 | Phase 3 | P3-D0=1, P3-D1=1, P3-D2=1, P3-D3=1, P3-D4=1（详见 `TECH-DEBT.md` 与 `ARCHITECTURE.md`） | 用 `lib/mk-btrfs-impermanence.nix` 消除 4 份 `disko.nix` 重复并修复 `#3`/`#4`；保守删除 24 个破损/告警文件、归档历史配置至 `archive/`；拆分 `modules/llm/{serving,agents}` 并以 keyed module 收口 `llm-agents` overlay（`google.nix`/`twist.nix` WIP 保持原样未动） |
 | 2026-12-16 | Phase 4 | P4-D1=1, P4-D2=1, P4-D3=1, P4-D4=1, P4-D5=1（详见 `TECH-DEBT.md` 与 `TESTING.md`） | 归位 `google.nix` 与清理各主机重复基线；修复 `#2` 远程构建平台、`#6` SSH `ControlPath`、`#7` 重复缓存、`#9` 漂移、`#11` Hermes `dry-run`/原子写入；通过 `nvtop` 与 `enableReleaseChecks = false` 将 `#10` 求值告警降为 `0` |
+| 2026-12-16 | Phase 5 | 移除 `pkgs.nix` `perSystem` CUDA/死 overlay；删 4 个零消费 input 与收敛纯元依赖 `follows`；`emacs-twist`（~19.7s）保留在上游 `.emacs.d`（System Design 评分 `5/10 -> 9/10`） | 消融证实主瓶颈在 `.emacs.d` 上游求值（占桌面 HM 约八成），本仓通过保缓存收敛把 `flake.lock` 重复节点 `37 -> 19`、零漂移提速无桌面节点 `~21.8%` |
 
 ## Next Actions
-- [ ] 确认进入 Phase 5（`system-design`）：基于实测耗时与消融实验治理 `a99r50` 30s 求值热点、3 套 `nixpkgs` overlay、51 个 `flake.nix` inputs / 37 个 `flake.lock` 重复节点（含未消费 input 与 `nix-flatpak` 评估） (user, 2026-12-16)
+- [ ] 进入 Phase 7（`release-it`）：盘点推理服务（`llm-vllm`/`llm-strata`/`llama-cpp`）与磁盘脚本（`scripts/iso-burn.sh`/`scripts/create-subvolumes.sh`），产出 `RELIABILITY.md` 并加固（#12）与自动化测试 (agent, 2026-12-16)
+- [ ] 上游 `.emacs.d` 按需优化或锁定 `emacs-twist` 求解以将 `a99r50` 求值进一步压至 `≤ 25s` (user, optional)
 - [ ] 在下次 switch/重启并确认 `swapon --show` 只剩 `/.swapvol/swapfile` 后，手动 `sudo rm /partition-root/swapfile` 回收旧重复 swapfile 磁盘空间 (`a99r50` 48G / `a2700`/`i12400` 32G) (user, optional)
 - [ ] 按需为 `i12400` 开启 AMD Wayland 桌面（仅需在主机侧取消注释 `niri` 与 `linux-desktop-home`） (user, optional)
 - [ ] 用户侧在方便时执行 `just switch` 刷新 `/etc/nix/access-tokens.conf`，以便后续补齐 `wsl-nixos` 快照 (user, TBD)
