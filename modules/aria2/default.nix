@@ -1,5 +1,5 @@
 {
-  den.aspects.aria2.aria2 =
+  den.aspects.aria2.homeManager =
     {
       config,
       lib,

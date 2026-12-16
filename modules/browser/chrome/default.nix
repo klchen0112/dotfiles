@@ -1,5 +1,5 @@
 {
-  den.aspects.chrome.chrome =
+  den.aspects.chrome.homeManager =
     {
       pkgs,
       ...

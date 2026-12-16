@@ -6,12 +6,8 @@ in
 {
 
   den.hosts.x86_64-linux.${machine} = {
-    users = {
-      klchen.roles = [
-        "stylix-home"
-        # hermes 默认关闭，需要时再打开
-        # "hermes"
-      ];
+    users.klchen = {
+      # hermes 默认关闭，需要时加入 includes = [ den.aspects.hermes ];
     };
 
     klchen = { };

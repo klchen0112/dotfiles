@@ -10,14 +10,11 @@ in
 }:
 {
   den.hosts.x86_64-linux.${machine} = {
-    users = {
-      klchen.roles = [
-        "emacs-twist"
-        "stylix-home"
-        "python"
-        "java"
-      ];
-    };
+    users.klchen.includes = with den.aspects; [
+      emacs-twist
+      python
+      java
+    ];
     wsl.enable = true;
     klchen = { };
   };

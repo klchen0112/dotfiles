@@ -8,7 +8,7 @@
   #
   # Linux 通过 llm-agents 安装，mbp-m1 通过主机配置中的 Homebrew cask 安装。
   # overlay 由本方面自带，不依赖 host 的 "llm-agents" role（理由见 codex.nix）。
-  den.aspects.chatgpt.chatgpt =
+  den.aspects.chatgpt.homeManager =
     {
       config,
       pkgs,

@@ -6,7 +6,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  den.aspects.paneru.paneru =
+  den.aspects.paneru.homeManager =
     { ... }:
     {
       imports = [

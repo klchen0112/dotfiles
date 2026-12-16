@@ -4,11 +4,7 @@ in
 { inputs, den, ... }:
 {
   den.hosts.x86_64-linux.${machine} = {
-    users.klchen = {
-      roles = [
-        "stylix-home"
-      ];
-    };
+    users.klchen = { };
     users.root = { };
   };
 
@@ -77,11 +73,7 @@ in
   # （去掉 niri / emacs-twist / stylix-home，与 disko-install 生成的 init 系统配置一致）
   # 构建：nix build .#nixosConfigurations.initIso.config.system.build.isoImage
   den.hosts.x86_64-linux.initIso = {
-    users.klchen = {
-      roles = [
-        "stylix-home"
-      ];
-    };
+    users.klchen = { };
     users.root = { };
   };
 

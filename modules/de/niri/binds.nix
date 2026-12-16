@@ -1,5 +1,5 @@
 {
-  den.aspects.niri-home.niri-home =
+  den.aspects.niri-home.homeManager =
     {
       config,
       lib,

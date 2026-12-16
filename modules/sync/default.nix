@@ -1,5 +1,5 @@
 {
-  den.aspects.syncthing.syncthing =
+  den.aspects.syncthing.homeManager =
     {
       pkgs,
       ...

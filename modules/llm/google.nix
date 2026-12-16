@@ -4,7 +4,7 @@
   ...
 }:
 {
-  den.aspects.google.google =
+  den.aspects.google.homeManager =
     {
       config,
       lib,

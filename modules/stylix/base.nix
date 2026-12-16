@@ -87,7 +87,7 @@ let
     };
 in
 {
-  den.aspects.stylix-home.stylix-home = cfg dark;
+  den.aspects.stylix-home.homeManager = cfg dark;
   den.aspects.stylix.darwin = cfg light;
   den.aspects.stylix.nixos = cfg light;
 }

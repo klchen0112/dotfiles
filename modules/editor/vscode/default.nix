@@ -7,7 +7,7 @@
     };
   };
   den.aspects.vscode = {
-    vscode =
+    homeManager =
       {
         pkgs,
         config,

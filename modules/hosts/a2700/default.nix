@@ -9,14 +9,11 @@ in
 {
   #   sshKey = [      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAsw5gk6koAb2D1SYnHt3jhYLNCWChR6eFKJ3vPO3tZY"];
   den.hosts.x86_64-linux.${machine} = {
-    users = {
-      klchen.roles = [
-        "emacs-twist"
-        "stylix-home"
-        "python"
-        "llm-agents"
-      ];
-    };
+    users.klchen.includes = with den.aspects; [
+      emacs-twist
+      python
+      llm-agents
+    ];
     klchen = { };
   };
 

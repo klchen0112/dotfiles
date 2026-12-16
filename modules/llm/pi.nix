@@ -7,7 +7,7 @@
   };
 
   den.aspects.pi = {
-    pi =
+    homeManager =
       {
         config,
         lib,

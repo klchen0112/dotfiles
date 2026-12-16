@@ -1,5 +1,5 @@
 {
-  den.aspects.java.java =
+  den.aspects.java.homeManager =
     { pkgs, ... }:
     {
       programs.java = {

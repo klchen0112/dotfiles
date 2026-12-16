@@ -15,7 +15,7 @@ in
   };
 
   den.aspects.dsh = {
-    dsh =
+    homeManager =
       {
         lib,
         pkgs,

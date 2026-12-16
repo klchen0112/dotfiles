@@ -47,7 +47,6 @@
   };
   den.default.darwin = {
     system.stateVersion = 6;
-    home-manager.users.klchen.home.homeDirectory = "/Users/klchen";
   };
   # These are functions that produce configs
   den.default.includes = [

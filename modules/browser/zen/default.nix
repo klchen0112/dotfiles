@@ -16,7 +16,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  den.aspects.zen.zen =
+  den.aspects.zen.homeManager =
     {
       pkgs,
       lib,

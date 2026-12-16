@@ -1,5 +1,5 @@
 {
-  den.aspects.niri-home.niri-home =
+  den.aspects.niri-home.homeManager =
     { lib, ... }:
     {
       # Ref: https://github.com/hallettj/home.nix/blob/main/home-manager/features/niri/default.nix

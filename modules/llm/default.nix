@@ -28,7 +28,7 @@
 
   };
   den.aspects.llm-deploy-cuda = {
-    llm-deploy-cuda =
+    homeManager =
       { pkgs, config, ... }:
       {
         nixpkgs.overlays = [
@@ -88,7 +88,7 @@
       };
   };
   den.aspects.llm-deploy-rocm = {
-    llm-deploy-rocm =
+    homeManager =
       { pkgs, config, ... }:
       {
         nixpkgs.overlays = [
@@ -146,7 +146,7 @@
   };
 
   den.aspects.llm-deploy-vulkan = {
-    llm-deploy-vulkan =
+    homeManager =
       { pkgs, config, ... }:
       {
         nixpkgs.overlays = [

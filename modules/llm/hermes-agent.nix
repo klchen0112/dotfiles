@@ -10,7 +10,7 @@
     };
   };
   den.aspects.hermes = {
-    hermes =
+    homeManager =
       {
         pkgs,
         lib,

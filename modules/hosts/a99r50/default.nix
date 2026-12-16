@@ -5,35 +5,28 @@ in
 {
 
   den.hosts.x86_64-linux.${machine} = {
-    roles = [
-      "dsh"
+    users.klchen.includes = with den.aspects; [
+      emacs-twist
+      ghostty
+      kitty
+      inputmethod
+      zen
+      python
+      syncthing
+      aria2
+      # llm-deploy-cuda
+      # hermes
+      llm-agents
+      # chatgpt
+      noctalia-shell
+      niri-home
+      im
+      media
+      pi
+      chrome
+      # dsh
+      google
     ];
-    users.klchen = {
-      roles = [
-        "stylix-home"
-        "emacs-twist"
-        "ghostty"
-        "kitty"
-        "inputmethod"
-        "zen"
-        "python"
-        "syncthing"
-        "aria2"
-        # "llm-deploy-cuda"
-        # "hermes"
-        "llm-agents"
-        "chatgpt"
-        "noctalia-shell"
-        "niri-home"
-        "im"
-        "media"
-        "game"
-        "pi"
-        "chrome"
-#        "dsh"
-        "google"
-      ];
-    };
     users.root = { };
   };
 
@@ -187,7 +180,6 @@ in
       [
         font
         # keyboard
-        flatpak
         #k3s
         #k3s-node
         k3s-nvidia
@@ -195,9 +187,7 @@ in
         llm-vllm
         #llm-strata
         niri
-        noctalia-shell
         # stylix
-        emacs-twist
         nix
         nix-github-token
         nix-build-machines

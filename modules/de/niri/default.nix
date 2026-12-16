@@ -84,7 +84,7 @@
       # services.gnome.gnome-keyring.enable = true; # secret service
       security.pam.services.swaylock = { };
     };
-  den.aspects.niri-home.niri-home =
+  den.aspects.niri-home.homeManager =
     { pkgs, config, ... }:
     {
       home.packages = with pkgs; [

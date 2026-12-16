@@ -58,6 +58,8 @@ in
       };
     };
 
+    provides.to-hosts.darwin.home-manager.users.klchen.home.homeDirectory = "/Users/klchen";
+
     user = {
       createHome = true;
       openssh.authorizedKeys.keys = keys;
@@ -128,65 +130,26 @@ in
       };
     };
 
-    # 注意：这里列出的 `<X>` 和 host 的 `users.klchen.roles` 里的 `"X"` 是**一对**：
-    # - 只写 role、不写 include：方面进不了 user 的 aspect 链，什么都不会发生
-    #   （实测：把 `<stylix-home>` 注掉，HM 里连 `stylix` 这个 option 都没了）；
-    # - 只写 include、不写 role：roleClass forward 没有可转发的名字，也是空的
-    #   （实测：`<ghostty>` 在、role 不在时 `programs.ghostty.enable = false`）；
-    # - 两者都在：真的生效（`programs.ghostty.enable = true`）。
-    # 所以删 include 等于关掉功能，删 role 也是。
+    # 所有带 klchen 的主机默认继承的通用极简用户基线；
+    # 按机器启停的功能（如桌面、语言、AI agent 等）直接声明在各主机 `users.klchen.includes` 中。
     includes = [
-
       <den/define-user>
       <den/primary-user>
-      #      (den.provides.user-shell "nu")
-    ]
-    ++ [
-      # <hmPlatforms>
+      # (den.provides.user-shell "nu")
       <stylix-home>
-      <python>
-      <java>
       <nushell>
       <bash>
-      <zsh>
       <starship>
       <utils>
       <git>
-      <kitty>
       <ssh>
       <nix-index>
       <nix-home>
-      <emacs-twist>
-      <vscode>
-      <noctalia-shell>
-      <niri-home>
-      <ghostty>
-      <zen>
-      <paneru>
-      <llm-deploy-cuda>
-      <llm-deploy-rocm>
-      <llm-deploy-vulkan>
-      <llm-agents>
-      <skill>
-      <inputmethod>
       <k8s>
-      <syncthing>
       <font-home>
-      <aria2>
-      <im>
       <sops-home>
-      # hermes 默认关闭。要开：把 <hermes> 加回来，或给某个 host 的
-      # users.klchen.roles 加 "hermes"（不要两处同时加）。
-      # <hermes>
-      <pi>
-      <media>
-      <chrome>
-      <dsh>
- #     <codex>
+      <skill>
       <org-wiki-mcp>
-  #    <chatgpt>
-#      <obsidian>
-      <google>
     ];
   };
 }

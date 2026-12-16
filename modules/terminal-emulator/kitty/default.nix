@@ -1,5 +1,5 @@
 {
-  den.aspects.kitty.kitty =
+  den.aspects.kitty.homeManager =
     {
       pkgs,
       ...

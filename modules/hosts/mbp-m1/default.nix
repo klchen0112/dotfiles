@@ -9,31 +9,36 @@ in
 {
   #  sshKey = [    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC9ZvdIrZP9su70iBKgCB0QOY0kL9Z9qu3B9Of05VS5a"];
   den.hosts.aarch64-darwin.${machine} = {
-    users = {
-      klchen = {
-        roles = [
-          "stylix-home"
-          "emacs-twist"
-          "ghostty"
-          "kitty"
-          "vscode"
-          "inputmethod"
-          "zen"
-          "paneru"
-          "zsh"
-          "python"
-          "syncthing"
-          "aria2"
-          # hermes 默认关闭，需要时再打开
-          # "hermes"
-          "pi"
-          "llm-agents"
-          "chatgpt"
-          "dsh"
-        ];
-      };
-    };
+    users.klchen.includes = with den.aspects; [
+      emacs-twist
+      ghostty
+      kitty
+      vscode
+      inputmethod
+      zen
+      paneru
+      zsh
+      python
+      syncthing
+      aria2
+      # hermes 默认关闭，需要时再打开
+      # hermes
+      pi
+      llm-agents
+      # chatgpt
+      dsh
+    ];
   };
+
+  den.homes.aarch64-darwin."klchen@${machine}".includes = [
+    {
+      homeManager =
+        { lib, pkgs, ... }:
+        {
+          nix.package = lib.mkDefault pkgs.nix;
+        };
+    }
+  ];
 
   den.aspects.${machine} = {
     includes = with den.aspects; [

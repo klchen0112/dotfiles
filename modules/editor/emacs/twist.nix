@@ -10,7 +10,7 @@
       follows = "emacs-config/emacs-overlay";
     };
   };
-  den.aspects.emacs-twist.emacs-twist =
+  den.aspects.emacs-twist.homeManager =
     {
       pkgs,
       lib,

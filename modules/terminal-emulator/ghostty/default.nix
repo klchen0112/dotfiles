@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  den.aspects.ghostty.ghostty =
+  den.aspects.ghostty.homeManager =
     {
       pkgs,
       config,

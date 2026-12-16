@@ -1,5 +1,5 @@
 {
-  den.aspects.im.im =
+  den.aspects.im.homeManager =
     { pkgs, ... }:
     {
       #services.flatpak.packages = [

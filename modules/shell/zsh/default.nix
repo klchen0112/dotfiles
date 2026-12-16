@@ -1,5 +1,5 @@
 {
-  den.aspects.zsh.zsh =
+  den.aspects.zsh.homeManager =
     {
       pkgs,
       ...

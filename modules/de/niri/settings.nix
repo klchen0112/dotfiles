@@ -1,6 +1,6 @@
 {
-  den.aspects.niri-home.niri-home =
-    { user, ... }:
+  den.aspects.niri-home.homeManager =
+    { ... }:
     {
 
       # stylix.targets.niri.enable = true;

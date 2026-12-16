@@ -1,6 +1,6 @@
 { den, inputs, ... }:
 {
-  den.aspects.python.python =
+  den.aspects.python.homeManager =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [

@@ -7,10 +7,9 @@
     };
   };
   # 这个方面只负责缓存与通用依赖；`pkgs.llm-agents` 的 overlay 由真正用它的
-  # 方面（codex / chatgpt / pi）各自带上——它是个*子方面*，只能靠 host 的 role
-  # 激活，放在这里等于要求每个 host 都写 role "llm-agents"，漏一个就 eval 失败。
+  # 方面（codex / chatgpt / pi / google）各自带上，避免未启用 llm-agents 的主机 eval 失败。
   den.aspects.llm-agents = {
-    llm-agents = { pkgs, ... }: {
+    homeManager = { pkgs, ... }: {
       nix.settings = {
         extra-substituters = [
           "https://cache.numtide.com"

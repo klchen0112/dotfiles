@@ -1,5 +1,5 @@
 {
-  den.aspects.media.media =
+  den.aspects.media.homeManager =
     { pkgs, ... }:
     {
       programs.mpv = {
