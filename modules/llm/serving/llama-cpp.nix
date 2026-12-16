@@ -18,6 +18,7 @@ in
       # url = "github:klchen0112/buun-llama-cpp/fix-rocm-mmproj-swap";
       # url = "github:spiritbuun/buun-llama-cpp";
       # url = "github:TheTom/llama-cpp-turboquant";
+      inputs.flake-parts.follows = "flake-parts";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llama-cpp-vulkan = {
@@ -26,6 +27,7 @@ in
       # url = "github:klchen0112/buun-llama-cpp/fix-rocm-mmproj-swap";
       # url = "github:spiritbuun/buun-llama-cpp";
       # url = "github:TheTom/llama-cpp-turboquant";
+      inputs.flake-parts.follows = "flake-parts";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llama-cpp-rocm = {
@@ -34,6 +36,7 @@ in
       # url = "github:klchen0112/buun-llama-cpp/fix-rocm-mmproj-swap";
       # url = "github:spiritbuun/buun-llama-cpp";
       # url = "github:TheTom/llama-cpp-turboquant";
+      inputs.flake-parts.follows = "flake-parts";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

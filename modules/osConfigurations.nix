@@ -27,6 +27,7 @@
     };
     nix-cachyos-kernel = {
       url = "github:xddxdd/nix-cachyos-kernel/release";
+      inputs.flake-parts.follows = "flake-parts";
     };
     #  MacOS
     darwin.url = "github:nix-darwin/nix-darwin/master";

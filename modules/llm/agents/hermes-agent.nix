@@ -6,6 +6,7 @@
       # url = "git+file:///home/klchen/my/hermes-agent";
       # url = "github:klchen0112/hermes-agent/own";
 
+      inputs.flake-parts.follows = "flake-parts";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

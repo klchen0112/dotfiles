@@ -11,9 +11,6 @@
       url = "github:hercules-ci/flake-parts";
     };
     systems.url = "github:nix-systems/default";
-    flake-utils = {
-      url = "github:numtide/flake-utils";
-    };
   };
   imports = [
     (inputs.flake-file.flakeModules.dendritic or { })

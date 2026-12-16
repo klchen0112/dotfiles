@@ -5,9 +5,7 @@
       url = "github:klchen0112/.emacs.d";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
-    };
-    emacs-overlay = {
-      follows = "emacs-config/emacs-overlay";
+      inputs.systems.follows = "systems";
     };
   };
   den.aspects.emacs-twist.homeManager =

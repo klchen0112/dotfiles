@@ -6,6 +6,7 @@
       inputs.nur.follows = "nur";
       inputs.flake-parts.follows = "flake-parts";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.systems.follows = "systems";
     };
   };
   den.aspects.stylix-home.homeManager =

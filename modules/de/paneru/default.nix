@@ -3,6 +3,8 @@
   flake-file.inputs = {
     paneru = {
       url = "github:karinushka/paneru";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.import-tree.follows = "import-tree";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

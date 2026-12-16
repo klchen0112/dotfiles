@@ -3,7 +3,9 @@
   flake-file.inputs = {
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
+      inputs.flake-parts.follows = "flake-parts";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.systems.follows = "systems";
     };
   };
   # 统一承接 `llm-agents` 的 shared-nixpkgs overlay 与通用运行时依赖（如 `bun`）。

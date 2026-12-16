@@ -1,11 +1,5 @@
-{ inputs, ... }:
+{ ... }:
 {
-  flake-file.inputs = {
-    noctalia-shell = {
-      url = "github:noctalia-dev/noctalia-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
   # 桌面环境的基础服务：只有跑桌面环境的 host 才需要，所以不再默认给所有 nixos。
   # 由 `den.aspects.niri` include（见 modules/de/niri/default.nix）；不用 niri 的 host
   # 想要蓝牙/upower 时可以单独 include `<desktop>`。
