@@ -1,5 +1,5 @@
 {
-  den.aspects.markdown.markdown =
+  den.aspects.markdown.homeManager =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [

@@ -1,9 +1,9 @@
 {
-  den.aspects.julia.julia =
+  den.aspects.json.homeManager =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        julia
+        jq
       ];
     };
 }

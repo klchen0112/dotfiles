@@ -1,9 +1,9 @@
 {
-  den.aspects.json.json =
+  den.aspects.yaml.homeManager =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        jq
+        yaml-language-server
       ];
     };
 }

@@ -1,5 +1,5 @@
 {
-  den.aspects.csharp.csharp =
+  den.aspects.csharp.homeManager =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [ dotnet-runtime_8 ];

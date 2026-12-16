@@ -30,7 +30,7 @@
 │   ├── hardware/             # nvidia 等硬件解耦模块
 │   ├── hosts/                # 组合根：a2700, a99r50, i12400, init(+initIso), mbp-m1, sanjiao, wsl
 │   ├── k3s/                  # k3s 单机 / GPU / 集群节点
-│   ├── lang/                 # java, k8s, python
+│   ├── lang/                 # cpp, csharp, go, java, json, julia, k8s, latex, lua, markdown, python, rust, web, yaml
 │   ├── llm/
 │   │   ├── agents/           # agent CLI、Hermes、org-wiki-mcp、skills 路由
 │   │   └── serving/          # vllm、agentgateway、strata、llama-cpp (CUDA/ROCm/Vulkan)

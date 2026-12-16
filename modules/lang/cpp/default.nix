@@ -1,5 +1,5 @@
 {
-  den.aspects.cpp.cpp =
+  den.aspects.cpp.homeManager =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [

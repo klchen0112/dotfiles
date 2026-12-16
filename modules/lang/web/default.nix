@@ -1,5 +1,5 @@
 {
-  den.aspects.web.web =
+  den.aspects.web.homeManager =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [

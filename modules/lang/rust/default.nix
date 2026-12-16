@@ -1,5 +1,5 @@
 {
-  den.aspects.rust.rust =
+  den.aspects.rust.homeManager =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
