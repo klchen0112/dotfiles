@@ -8,8 +8,8 @@ in
     users.root = { };
   };
 
-  # init-base：init 的系统配置（基础系统），init 与 initIso 共用
-  # （disko 布局 / 滚动 / impermanence 在 disko.nix 中合并进同一 aspect）
+  # init-base：init 与 initIso 共用的基础系统配置
+  # （init 的 disko 布局 / 滚动 / impermanence 在 disko.nix 的 init-storage 中）
   den.aspects.init-base = {
     nixos =
       {
@@ -55,6 +55,7 @@ in
       with den.aspects;
       [
         init-base
+        init-storage
         nix
         btrfs-scrub
         sops
@@ -88,19 +89,7 @@ in
         # makeUsbBootable 会写入 isohybrid MBR + 分区表，dd 到 U 盘后 BIOS 才能引导
         isoImage.makeUsbBootable = true;
         isoImage.makeEfiBootable = true;
-        # ISO 是 live 镜像：无实际磁盘布局、无持久化、无 root 滚动
-        disko.enableConfig = lib.mkForce false;
-        environment.persistence = lib.mkForce { };
-        # 保留一个不挂载的占位条目，避免 init-base 的 neededForBoot 定义残留
-        fileSystems."/persist" = lib.mkForce {
-          device = "/dev/disk/by-partlabel/disk-main-root";
-          fsType = "btrfs";
-          options = [
-            "subvol=persist"
-            "noauto"
-          ];
-        };
-        boot.initrd.systemd.services.my-btrfs-backup.enable = lib.mkForce false;
+        # ISO 是 live 镜像：不引入 init-storage，仅覆盖 bootloader / mutableUsers / hostName
         boot.loader.systemd-boot.enable = lib.mkForce false;
         users.mutableUsers = lib.mkForce true;
         networking.hostName = lib.mkForce "init-iso";
@@ -111,7 +100,6 @@ in
     includes = with den.aspects; [
       init-base
       nix
-      btrfs-scrub
       sops
     ];
   };

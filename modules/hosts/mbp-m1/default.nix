@@ -25,6 +25,8 @@ in
       # hermes
       pi
       llm-agents
+      skill
+      org-wiki-mcp
       # chatgpt
       dsh
     ];

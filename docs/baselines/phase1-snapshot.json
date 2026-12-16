@@ -44,7 +44,7 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/zc923z7h7abhsgxp8986fsq0al8bdkxz-nixos-system-a2700-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/qmfq39m1a5cqghcxk35g7q0dyichr3ir-nixos-system-a2700-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
@@ -182,7 +182,7 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/5fwff3pfbxx4rgw23l3l42qy6j3c4z1s-nixos-system-a99r50-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/3sgpx90ah8x9qbfzfq9ahw3adnf12cnb-nixos-system-a99r50-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
@@ -193,7 +193,7 @@
       ],
       "extraTrustedKeysCount": 6,
       "gameSteam": true,
-      "hasLibvaTypo": true,
+      "hasLibvaTypo": false,
       "hasRootSwap": true,
       "hm": {
         "activationNames": [
@@ -289,7 +289,7 @@
         "GIO_EXTRA_MODULES",
         "GTK_A11Y",
         "LANG",
-        "LIBVA_RIVER_NAME",
+        "LIBVA_DRIVER_NAME",
         "LOCALE_ARCHIVE",
         "NIXOS_OZONE_WL",
         "NIX_LD",
@@ -345,7 +345,7 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/ya1scbqpz2qkrss5jzdi8gqz0693w323-nixos-system-i12400-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/5mifv79qvh68nkh6is6f8j4081fc9rkj-nixos-system-i12400-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
@@ -486,7 +486,7 @@
         "persist"
       ],
       "distributedBuilds": false,
-      "drvPath": "/nix/store/wvksivxqv3pvpqzhnrmgi0qfh9ycx6py-nixos-system-init-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/sfkbh1hj27mm3ycigcshxiaqy48mn39x-nixos-system-init-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
@@ -501,7 +501,6 @@
       "hasRootSwap": true,
       "hm": {
         "activationNames": [
-          "agent-skills",
           "batCache",
           "checkFilesChanged",
           "checkLinkTargets",
@@ -520,15 +519,15 @@
         "flatpak": false,
         "ghostty": false,
         "hermes": false,
-        "hmPkgCount": 59,
+        "hmPkgCount": 57,
         "homeDirectory": "/home/klchen",
         "kitty": false,
         "noctalia": false,
         "nushell": true,
-        "orgWikiMcp": true,
+        "orgWikiMcp": false,
         "pi": false,
         "piTarget": false,
-        "skillsCount": 99,
+        "skillsCount": 0,
         "sshControlPath": [
           "/home/klchen/.ssh/cm/%r@%h"
         ],
@@ -612,17 +611,11 @@
       "btrfsRollback": false,
       "buildMachines": [],
       "cudaSupport": false,
-      "diskoDevice": "/dev/nvme1n1",
-      "diskoEnable": false,
-      "diskoSubvols": [
-        "/swap",
-        "@root",
-        "home",
-        "nix",
-        "persist"
-      ],
+      "diskoDevice": null,
+      "diskoEnable": true,
+      "diskoSubvols": [],
       "distributedBuilds": false,
-      "drvPath": "/nix/store/dg72vvylf0kg6zl36a6cq65axqh4l3aq-nixos-system-init-iso-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/bmi13w7qr49xqjmvji52hviycnfmy0k8-nixos-system-init-iso-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
@@ -634,10 +627,9 @@
       "extraTrustedKeysCount": 6,
       "gameSteam": false,
       "hasLibvaTypo": false,
-      "hasRootSwap": true,
+      "hasRootSwap": false,
       "hm": {
         "activationNames": [
-          "agent-skills",
           "batCache",
           "checkFilesChanged",
           "checkLinkTargets",
@@ -656,15 +648,15 @@
         "flatpak": false,
         "ghostty": false,
         "hermes": false,
-        "hmPkgCount": 59,
+        "hmPkgCount": 57,
         "homeDirectory": "/home/klchen",
         "kitty": false,
         "noctalia": false,
         "nushell": true,
-        "orgWikiMcp": true,
+        "orgWikiMcp": false,
         "pi": false,
         "piTarget": false,
-        "skillsCount": 99,
+        "skillsCount": 0,
         "sshControlPath": [
           "/home/klchen/.ssh/cm/%r@%h"
         ],
@@ -719,7 +711,7 @@
       ],
       "stateVersion": "26.11",
       "substitutersCount": 6,
-      "sysPkgCount": 131,
+      "sysPkgCount": 130,
       "system": "x86_64-linux",
       "systemdBoot": false,
       "trustedUsers": [
@@ -743,7 +735,7 @@
       "diskoEnable": true,
       "diskoSubvols": [],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/7fcfixv3cwzn39gg6085gd5n69lbdmhf-nixos-system-sanjiao-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/32rkdm99dhy3aj92zj73y0vhkvdjqak2-nixos-system-sanjiao-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
@@ -758,7 +750,6 @@
       "hasRootSwap": false,
       "hm": {
         "activationNames": [
-          "agent-skills",
           "batCache",
           "checkFilesChanged",
           "checkLinkTargets",
@@ -777,15 +768,15 @@
         "flatpak": false,
         "ghostty": false,
         "hermes": false,
-        "hmPkgCount": 59,
+        "hmPkgCount": 57,
         "homeDirectory": "/home/klchen",
         "kitty": false,
         "noctalia": false,
         "nushell": true,
-        "orgWikiMcp": true,
+        "orgWikiMcp": false,
         "pi": false,
         "piTarget": false,
-        "skillsCount": 99,
+        "skillsCount": 0,
         "sshControlPath": [
           "/home/klchen/.ssh/cm/%r@%h"
         ],

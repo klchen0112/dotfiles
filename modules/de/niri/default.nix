@@ -19,14 +19,6 @@
         QT_QPA_PLATFORM = "wayland";
         SDL_VIDEODRIVER = "wayland";
         XDG_SESSION_TYPE = "wayland";
-        # for hyprland with nvidia gpu" = " ref https://wiki.hyprland.org/Nvidia/
-        "LIBVA_RIVER_NAME" = "nvidia";
-        "__GLX_VENDOR_LIBRARY_NAME" = "nvidia";
-        # VA-API hardware video acceleration
-        "NVD_BACKEND" = "direct";
-
-        "GBM_BACKEND" = "nvidia-drm";
-
       };
       imports = [
         inputs.niri.nixosModules.niri
@@ -115,14 +107,21 @@
         QT_QPA_PLATFORM = "wayland";
         SDL_VIDEODRIVER = "wayland";
         XDG_SESSION_TYPE = "wayland";
-        # for hyprland with nvidia gpu" = " ref https://wiki.hyprland.org/Nvidia/
-        "LIBVA_DRIVER_NAME" = "nvidia";
-        "__GLX_VENDOR_LIBRARY_NAME" = "nvidia";
-        # VA-API hardware video acceleration
-        "NVD_BACKEND" = "direct";
-
-        "GBM_BACKEND" = "nvidia-drm";
-
       };
     };
+
+  # Linux Wayland 桌面通用用户侧组合（GPU 无关，a99r50 与 i12400 均可直接复用）
+  den.aspects.linux-desktop-home.includes = with den.aspects; [
+    niri-home
+    noctalia-shell
+    ghostty
+    kitty
+    inputmethod
+    zen
+    chrome
+    syncthing
+    aria2
+    im
+    media
+  ];
 }

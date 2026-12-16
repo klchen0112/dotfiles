@@ -6,26 +6,18 @@ in
 
   den.hosts.x86_64-linux.${machine} = {
     users.klchen.includes = with den.aspects; [
+      linux-desktop-home
       emacs-twist
-      ghostty
-      kitty
-      inputmethod
-      zen
       python
-      syncthing
-      aria2
       # llm-deploy-cuda
       # hermes
       llm-agents
       # chatgpt
-      noctalia-shell
-      niri-home
-      im
-      media
       pi
-      chrome
       # dsh
       google
+      skill
+      org-wiki-mcp
     ];
     users.root = { };
   };

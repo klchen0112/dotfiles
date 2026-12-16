@@ -12,6 +12,9 @@ in
       # llm-deploy-rocm
       llm-agents
       pi
+      skill
+      org-wiki-mcp
+      # 启用桌面：加入 linux-desktop-home
       # llm-deploy-vulkan
     ];
     klchen = { };
@@ -31,6 +34,7 @@ in
         sops
         nix-build-machines
         a99r50.nix-builder
+        # 启用桌面：加入 niri
       ];
       nix-builder = {
         os = { pkgs, ... }: {

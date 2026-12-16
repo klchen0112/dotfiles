@@ -14,6 +14,7 @@ in
       emacs-twist
       python
       java
+      org-wiki-mcp
     ];
     wsl.enable = true;
     klchen = { };

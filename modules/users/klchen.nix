@@ -148,8 +148,6 @@ in
       <k8s>
       <font-home>
       <sops-home>
-      <skill>
-      <org-wiki-mcp>
     ];
   };
 }

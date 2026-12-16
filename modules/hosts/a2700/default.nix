@@ -13,6 +13,8 @@ in
       emacs-twist
       python
       llm-agents
+      skill
+      org-wiki-mcp
     ];
     klchen = { };
   };

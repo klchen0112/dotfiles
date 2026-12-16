@@ -8,8 +8,8 @@
     };
   };
 
-  # init 与 initIso 共享的磁盘配置（disko 布局 + 滚动 + impermanence）
-  den.aspects.init-base.nixos =
+  # init 专属的磁盘配置（disko 布局 + 滚动 + impermanence），不进入 initIso
+  den.aspects.init-storage.nixos =
     { lib, ... }:
     let
       # btrfs 分区（disko 自动生成的 partlabel）
