@@ -13,7 +13,7 @@
       ...
     }:
     let
-      mcp = import ../../lib/org-wiki-mcp.nix { inherit pkgs; };
+      mcp = import ../../../lib/org-wiki-mcp.nix { inherit pkgs; };
       proxy = "${pkgs.mcp-proxy}/bin/mcp-proxy";
       args = [
         "--port"

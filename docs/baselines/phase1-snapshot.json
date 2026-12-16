@@ -44,7 +44,7 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/gsj19vi3lwmcxj5mxrqjv4n3n6bgqkax-nixos-system-a2700-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/v3vicsqw09nc6w72z9cgg6ykw25s12pb-nixos-system-a2700-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
@@ -182,7 +182,7 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/c104365rxlypk8047j66dqjf1aj69bdd-nixos-system-a99r50-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/is4xbsbp6gq86mr4i4b26lqz3xvg6cdd-nixos-system-a99r50-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
@@ -345,7 +345,7 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/md7kd1ks3h281gvbzrjqq68sp5z0wyh5-nixos-system-i12400-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/znb1psrll0s1p61gxpyr15qjawz6xzbp-nixos-system-i12400-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",

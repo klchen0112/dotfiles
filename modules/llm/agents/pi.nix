@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ den, inputs, ... }:
 {
   flake-file.inputs.pi-config = {
     url = "github:klchen0112/pi-config";
@@ -7,6 +7,7 @@
   };
 
   den.aspects.pi = {
+    includes = [ den.aspects.llm-agents ];
     homeManager =
       {
         config,
@@ -15,7 +16,7 @@
         ...
       }:
       let
-        authFile = ../../secrets/klchen/pi-auth.json;
+        authFile = ../../../secrets/klchen/pi-auth.json;
         authRevision = builtins.hashFile "sha256" authFile;
         authSecret = "pi-auth-${authRevision}";
         deployAuth = pkgs.writeShellScript "deploy-pi-auth" ''
@@ -84,10 +85,6 @@
         ]);
       in
       {
-        # overlay 由本方面自带，不依赖 host 的 "llm-agents" role（理由见 codex.nix）。
-        nixpkgs.overlays = [
-          inputs.llm-agents.overlays.shared-nixpkgs
-        ];
         imports = [ inputs.pi-config.homeModules.default ];
         my.pi.package = pkgs.llm-agents.pi;
         programs.agent-skills.targets.pi.enable = true;

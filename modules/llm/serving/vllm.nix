@@ -1,11 +1,15 @@
 { den, ... }:
 let
+  owner = "klchen";
+  ownerHome = "/home/${owner}";
+
   # vLLM 0.34.0 serves both pooling models and includes the VL scoring template.
   vllmImage = "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1";
   network = "llm-inference";
   gatewayPort = 8000;
+  routerEnvFile = "${ownerHome}/.config/litellm/router.env";
   vllm = {
-    modelscopeCacheDir = "/home/klchen/.cache/modelscope";
+    modelscopeCacheDir = "${ownerHome}/.cache/modelscope";
     # ModelScope keeps the actual model files below snapshots/master.
     model = "/root/.cache/modelscope/models/google--embeddinggemma-2/snapshots/master";
     servedName = "embeddinggemma-2";
@@ -99,7 +103,7 @@ in
       # containers reach the GPU via `--device nvidia.com/gpu=all`
       hardware.nvidia-container-toolkit.enable = true;
 
-      users.users.klchen.extraGroups = [ "docker" ];
+      users.users.${owner}.extraGroups = [ "docker" ];
 
       networking.firewall.allowedTCPPorts = [ gatewayPort ];
       environment.systemPackages = with pkgs; [
@@ -185,7 +189,7 @@ in
         };
         containers.agentgateway = {
           image = "cr.agentgateway.dev/agentgateway:v1.7.0@sha256:60216aafb03d37f94e952ff3d51d2f630a65b10ecaebdc0a864882f92610c45b";
-          environmentFiles = [ "/home/klchen/.config/litellm/router.env" ];
+          environmentFiles = [ routerEnvFile ];
           volumes = [ "${gatewayConfig}:/etc/agentgateway.yaml:ro" ];
           cmd = [
             "-f"

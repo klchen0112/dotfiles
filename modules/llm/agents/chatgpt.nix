@@ -1,22 +1,22 @@
 {
   den,
-  inputs,
   ...
 }:
 {
   # OpenAI 官方 ChatGPT / Codex 桌面应用（https://developers.openai.com/codex/app）。
   #
   # Linux 通过 llm-agents 安装，mbp-m1 通过主机配置中的 Homebrew cask 安装。
-  # overlay 由本方面自带，不依赖 host 的 "llm-agents" role（理由见 codex.nix）。
-  den.aspects.chatgpt.homeManager =
-    {
-      config,
-      pkgs,
-      lib,
-      ...
-    }:
-    let
-      orgWikiMcp = import ../../lib/org-wiki-mcp.nix { inherit pkgs; };
+  den.aspects.chatgpt = {
+    includes = [ den.aspects.llm-agents ];
+    homeManager =
+      {
+        config,
+        pkgs,
+        lib,
+        ...
+      }:
+      let
+        orgWikiMcp = import ../../../lib/org-wiki-mcp.nix { inherit pkgs; };
       json = name: value: pkgs.writeText name (builtins.toJSON value);
       catalog = json "marketplace.json" {
         name = "org-wiki-local";
@@ -52,20 +52,18 @@
         };
       };
       marketplaceDir = "${config.xdg.dataHome}/org-wiki-chatgpt";
-    in
-    {
-      nixpkgs.overlays = [
-        inputs.llm-agents.overlays.shared-nixpkgs
-      ];
-      # The installer canonicalizes the catalog root and copies only regular plugin files.
-      home.activation.chatgptOrgWikiMemory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        plugin="${marketplaceDir}/plugins/org-wiki-memory"
-        run ${pkgs.coreutils}/bin/install -Dm444 ${catalog} "${marketplaceDir}/.agents/plugins/marketplace.json"
-        run ${pkgs.coreutils}/bin/install -Dm444 ${manifest} "$plugin/.codex-plugin/plugin.json"
-        run ${pkgs.coreutils}/bin/install -Dm444 ${mcp} "$plugin/.mcp.json"
-        run ${pkgs.llm-agents.codex}/bin/codex plugin marketplace add "${marketplaceDir}"
-        run ${pkgs.llm-agents.codex}/bin/codex plugin add org-wiki-memory@org-wiki-local
-      '';
-      home.packages = lib.optional (!pkgs.stdenv.hostPlatform.isDarwin) pkgs.llm-agents.chatgpt;
-    };
+      in
+      {
+        # The installer canonicalizes the catalog root and copies only regular plugin files.
+        home.activation.chatgptOrgWikiMemory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          plugin="${marketplaceDir}/plugins/org-wiki-memory"
+          run ${pkgs.coreutils}/bin/install -Dm444 ${catalog} "${marketplaceDir}/.agents/plugins/marketplace.json"
+          run ${pkgs.coreutils}/bin/install -Dm444 ${manifest} "$plugin/.codex-plugin/plugin.json"
+          run ${pkgs.coreutils}/bin/install -Dm444 ${mcp} "$plugin/.mcp.json"
+          run ${pkgs.llm-agents.codex}/bin/codex plugin marketplace add "${marketplaceDir}"
+          run ${pkgs.llm-agents.codex}/bin/codex plugin add org-wiki-memory@org-wiki-local
+        '';
+        home.packages = lib.optional (!pkgs.stdenv.hostPlatform.isDarwin) pkgs.llm-agents.chatgpt;
+      };
+  };
 }

@@ -22,7 +22,7 @@
 | **V4**：极简/服务器主机（`init`/`initIso`/`sanjiao`）无条件拉入 `org-wiki-mcp` 与 `skill`（99 skills + `bun`） | [klchen.nix](file:///home/klchen/dotfiles/modules/users/klchen.nix), `modules/hosts/{a99r50,a2700,i12400,mbp-m1,wsl}` | 从 `klchen.nix` 必装基线剥离 `skill` 与 `org-wiki-mcp`，仅在工作站/AI/Emacs 主机按需引入 | done（2026-12-16） |
 | **V5**：`init/disko.nix` 绑定到 `init-base` 导致 `initIso` 用 4 处 `mkForce` + 假 `/persist` + `btrfs-scrub` 抵消 | [init/disko.nix](file:///home/klchen/dotfiles/modules/hosts/init/disko.nix), [init/default.nix](file:///home/klchen/dotfiles/modules/hosts/init/default.nix) | 拆出独立 `init-storage` aspect 仅由 `init` 引入；`initIso` 移除反向覆盖与 `btrfs-scrub` | done（2026-12-16） |
 | **V6**：`mbp-m1` 组合根分裂在 `osConfigurations.nix` 与 `mbp-m1/default.nix`，`defaults.nix` 硬编码 `klchen` Darwin 主目录 | [osConfigurations.nix](file:///home/klchen/dotfiles/modules/osConfigurations.nix), [defaults.nix](file:///home/klchen/dotfiles/modules/defaults.nix), [klchen.nix](file:///home/klchen/dotfiles/modules/users/klchen.nix) | 收拢 `mbp-m1` 配置回 `mbp-m1/default.nix`，Darwin `homeDirectory` 迁至 `klchen.provides.to-hosts.darwin` | done（2026-12-16） |
-| **V7**：`modules/llm/` 推理服务硬编码 `/home/klchen/...` 与 `users.users.klchen` | [vllm.nix](file:///home/klchen/dotfiles/modules/llm/vllm.nix), [llm/default.nix](file:///home/klchen/dotfiles/modules/llm/default.nix), [strata.nix](file:///home/klchen/dotfiles/modules/llm/strata.nix) | 暂不在此阶段过度抽象，记入 Phase 3 / Phase 7 账本按需参数化 | open（Phase 3/7） |
+| **V7**：`modules/llm/` 推理服务硬编码 `/home/klchen/...` 与 `users.users.klchen`，`llm-strata` 隐式依赖 `k3s-nvidia` | [vllm.nix](file:///home/klchen/dotfiles/modules/llm/serving/vllm.nix), [strata.nix](file:///home/klchen/dotfiles/modules/llm/serving/strata.nix), [llama-cpp.nix](file:///home/klchen/dotfiles/modules/llm/serving/llama-cpp.nix) | Phase 3 已拆分 `serving/` 与 `agents/`、为 `vllm`/`strata` 抽出单点 `owner` 配置、补齐 `strata` 显式依赖并修复 `rocm` 硬编码路径（缺模型激活/启动容错留待 Phase 7） | done（Phase 3，2026-12-16） |
 | **V8**：`niri`/`niri-home` 与 NVIDIA 专属环境变量耦合（含 `LIBVA_RIVER_NAME` 拼写错） | [niri/default.nix](file:///home/klchen/dotfiles/modules/de/niri/default.nix), [nvidia.nix](file:///home/klchen/dotfiles/modules/hardware/nvidia.nix) | 将 NVIDIA 变量迁至 `nvidia.nix` 并修正拼写；抽离 GPU 无关的 `niri` + `linux-desktop-home` 供 `a99r50` 与 AMD `i12400` 复用 | done（2026-12-16） |
 
 ## Bounded Contexts & Context Map
@@ -43,7 +43,7 @@
 | Bundle Aspect（组合包） | 仅通过 `includes` 聚合多个关联 aspects 的轻量能力包（如桌面用户组合） | `den.aspects.linux-desktop-home` |
 
 ## Data & Storage Decisions
-- **Btrfs + Impermanence 持久化边界**：根子卷 `@root` 每次开机由 initrd `my-btrfs-backup` 滚动快照重建，状态目录显式挂载 `/persist`（`init-storage` 与各主机 `disko.nix`）；Live ISO（`initIso`）与无磁盘声明主机（`sanjiao`/`wsl-nixos`）完全不引入持久化与 `disko` 模块。`disko.nix` 四份重复模板将在 Phase 3 收敛为参数化构造器。
+- **Btrfs + Impermanence 持久化边界**：根子卷 `@root` 每次开机由 initrd `my-btrfs-backup`（统一使用 `btrfs subvolume delete -R`）滚动快照重建，状态目录显式挂载 `/persist`。4 台 Btrfs 主机已在 Phase 3 收敛至深模块构造器 [mk-btrfs-impermanence.nix](file:///home/klchen/dotfiles/lib/mk-btrfs-impermanence.nix)（仅声明 `device`/`swapSize`/`extraSubvolumes` 并移除重复外层 `swapfile`）；Live ISO（`initIso`）与无磁盘声明主机（`sanjiao`/`wsl-nixos`）完全不引入持久化与 `disko` 模块。
 - **Secrets 管理边界**：静态密钥由 `sops-nix` 基于宿主机 SSH host key / 用户 `~/.ssh/id_ed25519` 派生 age 身份在激活期解密（例如 `/etc/nix/access-tokens.conf` 通过 `!include` 隔离明文不进 `/nix/store`）。
 - **外部大体积数据**：模型权重与路由环境变量（如 `/home/klchen/model`、`~/.config/litellm/router.env`、`Strata-data`）留在 Git 仓库与 Nix store 之外，仅通过声明式配置挂接。
 

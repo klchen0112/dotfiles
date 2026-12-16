@@ -34,7 +34,7 @@
 | `modules/pkgs.nix` 中 `stable`/`unstable` overlay 与 `cudaSupport` 范围 | `grep` 实测全库 `pkgs.stable` / `pkgs.unstable` 引用为 **0**；非 CUDA 主机 `cudaSupport` 实测全为 **`false`** | `cudaSupport = true` 仅作用于 `perSystem` 输出及显式开启的 `a99r50`，未泄漏到其他 NixOS 主机；但 `stable`/`unstable` 仍各实例了一套 `nixpkgs` | Phase 5 验证无隐式消费后精简无用 `pkgs.stable`/`pkgs.unstable` overlay | open |
 | `brew-nix` 是否为死依赖 | 全库 `grep` 实测 [ghostty/default.nix](file:///home/klchen/dotfiles/modules/terminal-emulator/ghostty/default.nix#L17) 正在消费 `pkgs.brewCasks.ghostty` | **推翻此前猜测**：`brew-nix` 仍在 Darwin 下被活跃使用，不可删除 | 保留 `brew-nix`（仅注意隔离/清理不用的 `hammerspoon` 对它的引用） | verified-keep |
 | `hmPlatforms` 转发层（`hmLinux`/`hmDarwin`） | 全库 `grep` 实测 `hmLinux` / `hmDarwin` 出现 **0** 次 | 已被各模块直接写 `pkgs.stdenv.hostPlatform.isDarwin` 取代 | Phase 2/3 删除 [den.nix](file:///home/klchen/dotfiles/modules/den.nix#L25-L42) 中的死转发层 | done（Phase 2，2026-12-16） |
-| `pkgs/by-name/` 冗余本地包 | 10 个包中 `graphify`（触发 `__structuredAttrs` 告警）、`Jigmo`、`pragmasevka-nerd`、`sf-mono-liga`、`SF-Pro`、`sf-symbols` 为 **0 引用**；`hammerspoons`、`sketchybarhelper` 仅被未引用模块引用 | 历史字体与实验包未随模块停用一起清理 | Phase 3 保守清理彻底废弃/报错包（如 `graphify`），其余按需隔离 | open |
+| `pkgs/by-name/` 冗余本地包 | 10 个包中 `graphify`（触发 `__structuredAttrs` 告警）、`Jigmo`、`pragmasevka-nerd`、`sf-mono-liga`、`SF-Pro`、`sf-symbols` 为 **0 引用**；`hammerspoons`、`sketchybarhelper` 仅被未引用模块引用 | 历史字体与实验包未随模块停用一起清理 | Phase 3 已删除告警死包 `graphify`，并将 7 个 0 引用历史包归档至 `archive/pkgs/by-name/`（保留 `org-reminders` 与 `rime-combo-snow-pinyin`） | done（Phase 3，2026-12-16） |
 
 ## Optimization Ledger
 > Phase 1 仅完成基线采集；自 Phase 3–5 起，所有性能优化改动必须登记改动前/后实测数据，未改善基线的改动一律回退。

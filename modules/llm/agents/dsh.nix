@@ -22,7 +22,7 @@ in
         ...
       }:
       let
-        orgWikiMcp = import ../../lib/org-wiki-mcp.nix { inherit pkgs; };
+        orgWikiMcp = import ../../../lib/org-wiki-mcp.nix { inherit pkgs; };
         system = pkgs.stdenv.hostPlatform.system;
         dshPkgs = harness.packages.${system};
         dshBundles = harness.legacyPackages.${system}.bundles;

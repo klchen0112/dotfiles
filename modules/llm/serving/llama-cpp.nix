@@ -1,4 +1,15 @@
 { den, inputs, ... }:
+let
+  commonInsecure = [
+    "python3.14-modelscope-1.39.1"
+  ];
+  modelDownloadDeps =
+    pkgs: with pkgs.python314Packages; [
+      hf-xet
+      huggingface-hub
+      modelscope
+    ];
+in
 {
   flake-file.inputs = {
     llama-cpp = {
@@ -37,9 +48,7 @@
           config = {
             cudaSupport = true;
             cudaVersion = "13";
-            permittedInsecurePackages = [
-              "python3.14-modelscope-1.39.1"
-            ];
+            permittedInsecurePackages = commonInsecure;
           };
         };
 
@@ -52,16 +61,11 @@
           ];
         };
         home.packages =
-          with pkgs;
-          [
+          (with pkgs; [
             llama-cpp
             nvtopPackages.nvidia
-          ]
-          ++ (with pkgs.python314Packages; [
-            hf-xet
-            huggingface-hub
-            modelscope
-          ]);
+          ])
+          ++ modelDownloadDeps pkgs;
 
         # llama-server systemd user service
         systemd.user.services.llama-server = {
@@ -97,24 +101,17 @@
         nixpkgs = {
           config = {
             rocmSupport = true;
-            permittedInsecurePackages = [
-              "python3.14-modelscope-1.39.1"
-            ];
+            permittedInsecurePackages = commonInsecure;
           };
         };
         home.packages =
-          with pkgs;
-          [
+          (with pkgs; [
             (llama-cpp.override {
               rocmGpuTargets = "gfx1100";
             })
             nvtopPackages.amd
-          ]
-          ++ (with pkgs.python314Packages; [
-            hf-xet
-            huggingface-hub
-            modelscope
-          ]);
+          ])
+          ++ modelDownloadDeps pkgs;
 
         # llama-server systemd user service (rocm)
         systemd.user.services.llama-server-rocm = {
@@ -136,7 +133,7 @@
               ExecStart = pkgs.writeShellScript "run-llama-server-rocm" ''
                 #!/usr/bin/env bash
                 ${llama-cpp}/bin/llama-server \
-                 --models-preset /home/klchen/model/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GGUF/Ornith-35B.ini --host 0.0.0.0
+                 --models-preset ${config.home.homeDirectory}/model/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GGUF/Ornith-35B.ini --host 0.0.0.0
               '';
             };
 
@@ -156,25 +153,18 @@
         nixpkgs = {
           config = {
             vulkanSupport = true;
-            permittedInsecurePackages = [
-              "python3.14-modelscope-1.39.1"
-            ];
+            permittedInsecurePackages = commonInsecure;
           };
         };
         home.packages =
-          with pkgs;
-          [
+          (with pkgs; [
             vulkan-loader
             vulkan-headers
             vulkan-tools
             vulkan-validation-layers
             (llama-cpp.override { useVulkan = true; })
-          ]
-          ++ (with pkgs.python314Packages; [
-            hf-xet
-            huggingface-hub
-            modelscope
-          ]);
+          ])
+          ++ modelDownloadDeps pkgs;
 
         # llama-server systemd user service (vulkan)
         systemd.user.services.llama-server-vulkan = {

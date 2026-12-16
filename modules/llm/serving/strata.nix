@@ -1,5 +1,8 @@
 { den, ... }:
 let
+  owner = "klchen";
+  ownerHome = "/home/${owner}";
+
   # ── Strata server definition (edit here) ─────────────────────────────
   # Strata (https://github.com/Niko1221/Strata) runs Qwen3.8-Flash-Next /
   # Swift 1.5 GGUFs on a single NVIDIA GPU, exposed as an OpenAI-compatible
@@ -15,9 +18,9 @@ let
     context = "262144";
     port = 8080;
     # local GGUF checkout mounted as the container's /data
-    modelDir = "/home/klchen/Strata-data/";
-    # run the container as klchen's uid/gid so the files it writes into the
-    # /data bind mount (config, pack, mtp) are klchen's, not root's. The image
+    modelDir = "${ownerHome}/Strata-data/";
+    # run the container as owner's uid/gid so the files it writes into the
+    # /data bind mount (config, pack, mtp) belong to owner, not root. The image
     # owns /opt/strata as 1000:100 too, so the config symlink, __pycache__ and
     # the engine log land on the same uid.
     uid = 1000;
@@ -25,12 +28,16 @@ let
   };
 in
 {
-  # docker daemon + NVIDIA Container Toolkit (CDI) + firewall port 8080 are
-  # already enabled on a99r50 by the `k3s-nvidia` aspect and the host's
-  # `networking.firewall.allowedTCPPorts = [ 8080 ]`.
+  # 显式声明 Docker、NVIDIA Container Toolkit（CDI）、docker 组及 API 端口，
+  # 不再隐式依赖 host 是否恰好引入 `k3s-nvidia`。
   den.aspects.llm-strata.nixos =
     { lib, ... }:
     {
+      virtualisation.docker.enable = true;
+      hardware.nvidia-container-toolkit.enable = true;
+      users.users.${owner}.extraGroups = [ "docker" ];
+      networking.firewall.allowedTCPPorts = [ strata.port ];
+
       virtualisation.oci-containers = {
         backend = "docker";
         containers.strata = {
