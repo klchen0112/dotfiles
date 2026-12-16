@@ -69,11 +69,18 @@ in
       };
 
       # long-running server: never time out the (first) start, keep it up
-      systemd.services."docker-strata".serviceConfig = {
-        TimeoutStartSec = 0;
-        # oci-containers sets "on-failure"; a server should always come back
-        Restart = lib.mkForce "always";
-        RestartSec = 15;
+      systemd.services."docker-strata" = {
+        unitConfig = {
+          ConditionPathExists = lib.removeSuffix "/" strata.modelDir;
+          StartLimitIntervalSec = 300;
+          StartLimitBurst = 5;
+        };
+        serviceConfig = {
+          TimeoutStartSec = 0;
+          # oci-containers sets "on-failure"; a server should always come back
+          Restart = lib.mkForce "always";
+          RestartSec = 15;
+        };
       };
     };
 }

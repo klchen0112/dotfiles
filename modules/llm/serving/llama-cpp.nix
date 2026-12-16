@@ -9,6 +9,12 @@ let
       huggingface-hub
       modelscope
     ];
+  mkLlamaUnit = Description: ConditionPathExists: {
+    inherit Description ConditionPathExists;
+    After = [ "network.target" ];
+    StartLimitIntervalSec = 300;
+    StartLimitBurst = 5;
+  };
 in
 {
   flake-file.inputs = {
@@ -72,10 +78,8 @@ in
 
         # llama-server systemd user service
         systemd.user.services.llama-server = {
-          Unit = {
-            Description = "llama-server: local LLM inference server";
-            After = [ "network.target" ];
-          };
+          Unit = mkLlamaUnit "llama-server: local LLM inference server"
+            "${config.home.homeDirectory}/model/Ornith-1.0-9B-NVFP4-MTP-GGUF/ornith-1.0-9b-NVFP4-MTP.gguf";
 
           Service = {
             Type = "simple";
@@ -118,10 +122,9 @@ in
 
         # llama-server systemd user service (rocm)
         systemd.user.services.llama-server-rocm = {
-          Unit = {
-            Description = "llama-server: local LLM inference server (Ornith-1.5-35B-A3B-Heretic-MTP-APEX)";
-            After = [ "network.target" ];
-          };
+          Unit = mkLlamaUnit
+            "llama-server: local LLM inference server (Ornith-1.5-35B-A3B-Heretic-MTP-APEX)"
+            "${config.home.homeDirectory}/model/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GGUF/Ornith-35B.ini";
 
           Service =
             let
@@ -171,10 +174,9 @@ in
 
         # llama-server systemd user service (vulkan)
         systemd.user.services.llama-server-vulkan = {
-          Unit = {
-            Description = "llama-server: local LLM inference server (Ornith-1.0-35B-MTP-APEX-I-Compact-Vulkan)";
-            After = [ "network.target" ];
-          };
+          Unit = mkLlamaUnit
+            "llama-server: local LLM inference server (Ornith-1.0-35B-MTP-APEX-I-Compact-Vulkan)"
+            "${config.home.homeDirectory}/model/llama-models.ini";
 
           Service =
             let

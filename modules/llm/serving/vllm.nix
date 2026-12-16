@@ -215,15 +215,29 @@ in
           '';
         };
       }
-      // lib.genAttrs [ "docker-vllm" "docker-vllm-reranker" "docker-agentgateway" ] (_: {
-        requires = [ "llm-network.service" ];
-        after = [ "llm-network.service" ];
-        serviceConfig = {
-          TimeoutStartSec = 0;
-          # oci-containers sets "on-failure"; a server should always come back
-          Restart = lib.mkForce "always";
-          RestartSec = 15;
-        };
-      });
+      // (
+        let
+          serviceGuards = {
+            docker-vllm = vllm.modelscopeCacheDir;
+            docker-vllm-reranker = reranker.modelDir;
+            docker-agentgateway = routerEnvFile;
+          };
+        in
+        lib.mapAttrs (_: conditionPath: {
+          requires = [ "llm-network.service" ];
+          after = [ "llm-network.service" ];
+          unitConfig = {
+            ConditionPathExists = conditionPath;
+            StartLimitIntervalSec = 300;
+            StartLimitBurst = 5;
+          };
+          serviceConfig = {
+            TimeoutStartSec = 0;
+            # oci-containers sets "on-failure"; a server should always come back
+            Restart = lib.mkForce "always";
+            RestartSec = 15;
+          };
+        }) serviceGuards
+      );
     };
 }
