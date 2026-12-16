@@ -114,6 +114,73 @@
         merge_allow ${lib.escapeShellArg "${config.home.homeDirectory}/.gemini/config/config.json"} '.userSettings.globalPermissionGrants.allow'
         merge_allow ${lib.escapeShellArg "${config.home.homeDirectory}/.gemini/antigravity-cli/settings.json"} '.permissions.allow'
       '';
+      openInEmacsHook = pkgs.writeShellScript "antigravity-open-in-emacs" ''
+        set -uo pipefail
+        export PATH="${
+          lib.makeBinPath [
+            pkgs.coreutils
+            pkgs.jq
+          ]
+        }:${config.home.profileDirectory}/bin''${PATH:+:$PATH}"
+
+        input="$(cat || true)"
+        err="$(printf '%s' "$input" | jq -r '.error // empty' 2>/dev/null || true)"
+        file="$(printf '%s' "$input" | jq -r '.toolCall.args.Path // .toolCall.args.TargetFile // empty' 2>/dev/null || true)"
+        artifactDir="$(printf '%s' "$input" | jq -r '.artifactDirectoryPath // empty' 2>/dev/null || true)"
+        artifactDir="''${artifactDir%/}"
+
+        if [[ -z "$err" && -n "$file" && -f "$file" ]]; then
+          if [[ -z "$artifactDir" || ( "$file" != "$artifactDir" && "$file" != "$artifactDir/"* ) ]]; then
+            if command -v emacsclient >/dev/null 2>&1; then
+              emacsclient --no-wait "$file" </dev/null >/dev/null 2>&1 || true
+            fi
+          fi
+        fi
+
+        printf '{}\n'
+      '';
+      antigravityOpenInEmacsHook = {
+        PostToolUse = [
+          {
+            matcher = "edit_file|write_file";
+            hooks = [
+              {
+                type = "command";
+                command = "${openInEmacsHook}";
+                timeout = 5;
+              }
+            ];
+          }
+        ];
+      };
+      updateAntigravityHooks = pkgs.writeShellScript "update-antigravity-hooks" ''
+        set -euo pipefail
+        export PATH=${
+          lib.makeBinPath [
+            pkgs.coreutils
+            pkgs.jq
+          ]
+        }
+
+        hooksConfig=${lib.escapeShellArg "${config.home.homeDirectory}/.gemini/config/hooks.json"}
+        hookJson=${lib.escapeShellArg (builtins.toJSON antigravityOpenInEmacsHook)}
+        mkdir -p -- "$(dirname "$hooksConfig")"
+
+        tmpFile=$(mktemp "$(dirname "$hooksConfig")/.hooks.json.XXXXXX")
+        trap 'rm -f -- "$tmpFile"' EXIT
+
+        if [[ -f "$hooksConfig" ]]; then
+          jq -s --argjson hook "$hookJson" \
+            '(.[0] // {}) + {"open-in-emacs": $hook}' \
+            "$hooksConfig" > "$tmpFile"
+        else
+          jq -n --argjson hook "$hookJson" \
+            '{"open-in-emacs": $hook}' \
+            > "$tmpFile"
+        fi
+
+        mv -f -- "$tmpFile" "$hooksConfig"
+      '';
     in
     {
       nixpkgs.overlays = [
@@ -134,6 +201,10 @@
       # 合并写入只读结构类与只读 Nix 命令的自动批准白名单，保留手工添加的规则与其他运行时配置。
       home.activation.antigravityPermissions = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run ${updateAntigravityPermissions}
+      '';
+      # 修改本地文件后通过 emacsclient --no-wait 自动在 Emacs 中打开（过滤 artifact 目录），保留手工添加的其他 hook。
+      home.activation.antigravityHooks = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run ${updateAntigravityHooks}
       '';
     };
 }
