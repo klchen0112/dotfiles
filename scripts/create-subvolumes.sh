@@ -45,17 +45,53 @@ run() {
   "$@"
 }
 
+ALLOW_FILE_DEV="${ALLOW_FILE_DEV:-0}"
+
 if [ "$DRY_RUN" = 1 ]; then
   echo "*** DRY-RUN：只打印将要执行的操作 ***"
 else
   [ "$(id -u)" -eq 0 ] || { echo "请用 sudo 运行" >&2; exit 1; }
 fi
-[ -e "$DEV" ] || { echo "找不到设备 $DEV" >&2; exit 1; }
+
+if [ ! -e "$DEV" ]; then
+  echo "找不到设备 $DEV" >&2
+  exit 1
+fi
+if [ ! -b "$DEV" ]; then
+  if [ "$ALLOW_FILE_DEV" = 1 ]; then
+    :
+  else
+    echo "错误：$DEV 不是块设备" >&2
+    exit 1
+  fi
+fi
+
+real_dev="$(readlink -f -- "$DEV")" || {
+  echo "错误：无法解析设备路径 $DEV" >&2
+  exit 1
+}
 
 if ! mountpoint -q "$TOP"; then
-  echo ">>> btrfs 顶层未挂载，先挂到 $TOP"
+  echo ">>> btrfs 顶层未挂载，先挂到 $TOP (subvolid=5)"
   run mkdir -p "$TOP"
-  run mount -t btrfs "$DEV" "$TOP"
+  run mount -t btrfs -o subvolid=5 "$real_dev" "$TOP"
+else
+  top_fstype="$(findmnt -no FSTYPE "$TOP" 2>/dev/null || true)"
+  top_src="$(findmnt -no SOURCE "$TOP" 2>/dev/null || true)"
+  top_opts="$(findmnt -no OPTIONS "$TOP" 2>/dev/null || true)"
+  src_dev="${top_src%%\[*}"
+  src_real="$(readlink -f -- "$src_dev" 2>/dev/null || printf '%s' "$src_dev")"
+  if [ "$top_fstype" != "btrfs" ] || [ "$src_real" != "$real_dev" ]; then
+    echo "错误：$TOP 已挂载为 '$top_fstype' ($src_real)，与目标 btrfs 设备 $real_dev 不匹配" >&2
+    exit 1
+  fi
+  case ",$top_opts," in
+    *,subvolid=5,*) ;;
+    *)
+      echo "错误：$TOP 已挂载但缺少 subvolid=5 选项 (options=$top_opts)" >&2
+      exit 1
+      ;;
+  esac
 fi
 
 for entry in "${SUBVOLS[@]}"; do
@@ -103,6 +139,9 @@ for entry in "${SUBVOLS[@]}"; do
   fi
 done
 
+tmp=""
+trap 'rm -f -- "${tmp:-}"' EXIT
+
 echo ">>> 压缩实测（8MiB 全零文件；磁盘占用远小于 8M 即说明被压缩了）"
 for entry in "${SUBVOLS[@]}"; do
   name="${entry%%:*}"
@@ -113,12 +152,13 @@ for entry in "${SUBVOLS[@]}"; do
     echo "    $mnt: 跳过（dry-run 或未挂载）"
     continue
   fi
-  tmp="$mnt/.subvol-compression-test"
+  tmp="$(mktemp "$mnt/.subvol-compression-test.XXXXXX")"
   dd if=/dev/zero of="$tmp" bs=1M count=8 status=none
   printf '    %s: apparent %s / 已用 %s\n' "$mnt" \
     "$(du -h --apparent-size "$tmp" | cut -f1)" \
     "$(du -h "$tmp" | cut -f1)"
-  rm -f "$tmp"
+  rm -f -- "$tmp"
+  tmp=""
 done
 
 cat <<'EOF'
