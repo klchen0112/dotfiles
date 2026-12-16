@@ -63,7 +63,7 @@ in
         home.packages =
           (with pkgs; [
             llama-cpp
-            nvtopPackages.nvidia
+            nvtop
           ])
           ++ modelDownloadDeps pkgs;
 
@@ -109,7 +109,7 @@ in
             (llama-cpp.override {
               rocmGpuTargets = "gfx1100";
             })
-            nvtopPackages.amd
+            nvtop
           ])
           ++ modelDownloadDeps pkgs;
 

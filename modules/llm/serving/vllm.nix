@@ -107,7 +107,7 @@ in
 
       networking.firewall.allowedTCPPorts = [ gatewayPort ];
       environment.systemPackages = with pkgs; [
-        nvtopPackages.nvidia
+        nvtop
       ];
       # ── `vllm serve` as a systemd service ─────────────────────────────
       virtualisation.oci-containers = {

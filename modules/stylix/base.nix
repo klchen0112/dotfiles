@@ -52,6 +52,8 @@ let
     {
       stylix = {
         enable = true;
+        # 主 nixpkgs 跟踪 rolling nixpkgs-weekly，关闭与 Stylix 固定发布分支的版本不一致告警
+        enableReleaseChecks = false;
         base16Scheme = lib.mkDefault scheme;
         opacity = {
           applications = 0.9;
