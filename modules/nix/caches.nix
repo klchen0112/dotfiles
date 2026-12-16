@@ -30,7 +30,6 @@ let
       "https://cache.numtide.com"
       "https://niri.cachix.org"
       "https://klchen0112.cachix.org"
-      "https://cuda-maintainers.cachix.org"
       "https://deepseek-harness-nix.cachix.org"
     ];
     extra-trusted-public-keys = [
@@ -38,7 +37,6 @@ let
       "cache.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       "cuda-maintainers.cachix.org-1:0dq3bujKpuEPMCX6U4WylrUDZ9JyUG0VpVZa7CNfq5E="
       "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
-      "cuda-maintainers.cachix.org-1:0dq3bujKpuEPMCX6U4WylrUDZ9JyUG0VpVZa7CNfq5E="
       "deepseek-harness-nix.cachix.org-1:5NrkwLN9veNMhiINtU5ZeV4isXFhFsOwn6Ms7J1M+TA="
     ];
 

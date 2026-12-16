@@ -41,19 +41,33 @@
               lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "${k}=${v}") cfg.environment)
               + lib.optionalString (cfg.environment != { }) "\n"
             );
-          in
-          lib.mkIf (cfg.enable && (cfg.environment != { } || cfg.environmentFiles != [ ])) (
-            lib.hm.dag.entryAfter [ "sops-nix" ] ''
+            writeHermesEnv = pkgs.writeShellScript "write-hermes-env" ''
+              set -euo pipefail
+              export PATH=${lib.makeBinPath [ pkgs.coreutils ]}
+              umask 077
+
               dest=${lib.escapeShellArg "${cfg.hermesHome}/.env"}
-              $DRY_RUN_CMD install -m 0600 ${envBase} "$dest"
+              mkdir -p -- "$(dirname "$dest")"
+              tmpFile=$(mktemp "$(dirname "$dest")/.env.XXXXXX")
+              trap 'rm -f -- "$tmpFile"' EXIT
+
+              cp -- ${envBase} "$tmpFile"
               for f in ${lib.concatMapStringsSep " " lib.escapeShellArg cfg.environmentFiles}; do
                 if [ -r "$f" ]; then
-                  printf '\n' >> "$dest"
-                  cat "$f" >> "$dest"
+                  printf '\n' >> "$tmpFile"
+                  cat -- "$f" >> "$tmpFile"
                 else
                   echo "hermes-agent: WARNING cannot read environmentFile $f" >&2
                 fi
               done
+
+              chmod 0600 -- "$tmpFile"
+              mv -f -- "$tmpFile" "$dest"
+            '';
+          in
+          lib.mkIf (cfg.enable && (cfg.environment != { } || cfg.environmentFiles != [ ])) (
+            lib.hm.dag.entryAfter [ "sops-nix" ] ''
+              run ${writeHermesEnv}
             ''
           );
         programs.hermes-agent = {

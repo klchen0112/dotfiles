@@ -43,11 +43,8 @@ in
         extraGroups = [
           "audio"
           "input"
-          "networkmanager"
           "sound"
           "tty"
-          "wheel"
-          "hermes"
           "docker"
         ];
       };

@@ -31,22 +31,6 @@ in
   };
 
   den.aspects.init = {
-    nixos =
-      { lib, modulesPath, ... }:
-      {
-        services.openssh = {
-          enable = true;
-          settings = {
-            PasswordAuthentication = false;
-            KbdInteractiveAuthentication = false;
-            PermitRootLogin = "prohibit-password";
-            AllowUsers = [
-              "klchen"
-              "root"
-            ];
-          };
-        };
-      };
     includes =
       with den.aspects;
       [

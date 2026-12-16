@@ -9,12 +9,12 @@
       {
         "hostName": "i12400.klchen.duckdns.org",
         "sshUser": "remotebuild",
-        "system": "aarch64-darwin"
+        "system": "x86_64-linux"
       },
       {
         "hostName": "a99r50.klchen.duckdns.org",
         "sshUser": "remotebuild",
-        "system": "aarch64-darwin"
+        "system": "x86_64-linux"
       }
     ],
     "distributedBuilds": false,
@@ -44,16 +44,15 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/v3vicsqw09nc6w72z9cgg6ykw25s12pb-nixos-system-a2700-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/0l49vkvk14yg9r894z9h8k76h99r4ryl-nixos-system-a2700-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
         "https://niri.cachix.org",
         "https://klchen0112.cachix.org",
-        "https://cuda-maintainers.cachix.org",
         "https://deepseek-harness-nix.cachix.org"
       ],
-      "extraTrustedKeysCount": 6,
+      "extraTrustedKeysCount": 5,
       "gameSteam": false,
       "hasLibvaTypo": false,
       "hasRootSwap": true,
@@ -63,6 +62,7 @@
           "batCache",
           "checkFilesChanged",
           "checkLinkTargets",
+          "ensureSshControlMasterDir",
           "installPackages",
           "linkGeneration",
           "onFilesChange",
@@ -88,7 +88,7 @@
         "piTarget": false,
         "skillsCount": 99,
         "sshControlPath": [
-          "/home/klchen/.ssh/cm/%r@%h"
+          "/home/klchen/.ssh/cm/%C"
         ],
         "stateVersion": "26.11",
         "stylixEnable": true,
@@ -108,11 +108,8 @@
         "networkmanager",
         "audio",
         "input",
-        "networkmanager",
         "sound",
         "tty",
-        "wheel",
-        "hermes",
         "docker"
       ],
       "klchenNormal": true,
@@ -182,16 +179,15 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/58jb7qs1x1d0rik98hyqcrpy8sz6flqp-nixos-system-a99r50-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/plgi5p4wi4kp4l6na6p28rcxjgc3rdqr-nixos-system-a99r50-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
         "https://niri.cachix.org",
         "https://klchen0112.cachix.org",
-        "https://cuda-maintainers.cachix.org",
         "https://deepseek-harness-nix.cachix.org"
       ],
-      "extraTrustedKeysCount": 6,
+      "extraTrustedKeysCount": 5,
       "gameSteam": true,
       "hasLibvaTypo": false,
       "hasRootSwap": true,
@@ -204,6 +200,7 @@
           "batCache",
           "checkFilesChanged",
           "checkLinkTargets",
+          "ensureSshControlMasterDir",
           "installPackages",
           "installRime",
           "linkGeneration",
@@ -233,7 +230,7 @@
         "piTarget": true,
         "skillsCount": 99,
         "sshControlPath": [
-          "/home/klchen/.ssh/cm/%r@%h"
+          "/home/klchen/.ssh/cm/%C"
         ],
         "stateVersion": "26.11",
         "stylixEnable": true,
@@ -254,11 +251,8 @@
         "networkmanager",
         "audio",
         "input",
-        "networkmanager",
         "sound",
         "tty",
-        "wheel",
-        "hermes",
         "docker"
       ],
       "klchenNormal": true,
@@ -346,16 +340,15 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/znb1psrll0s1p61gxpyr15qjawz6xzbp-nixos-system-i12400-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/la5l1js9rgdb2ivnaihn8xisvwvdjgji-nixos-system-i12400-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
         "https://niri.cachix.org",
         "https://klchen0112.cachix.org",
-        "https://cuda-maintainers.cachix.org",
         "https://deepseek-harness-nix.cachix.org"
       ],
-      "extraTrustedKeysCount": 6,
+      "extraTrustedKeysCount": 5,
       "gameSteam": false,
       "hasLibvaTypo": false,
       "hasRootSwap": true,
@@ -365,6 +358,7 @@
           "batCache",
           "checkFilesChanged",
           "checkLinkTargets",
+          "ensureSshControlMasterDir",
           "installPackages",
           "linkGeneration",
           "onFilesChange",
@@ -392,7 +386,7 @@
         "piTarget": true,
         "skillsCount": 99,
         "sshControlPath": [
-          "/home/klchen/.ssh/cm/%r@%h"
+          "/home/klchen/.ssh/cm/%C"
         ],
         "stateVersion": "26.11",
         "stylixEnable": true,
@@ -412,11 +406,8 @@
         "networkmanager",
         "audio",
         "input",
-        "networkmanager",
         "sound",
         "tty",
-        "wheel",
-        "hermes",
         "docker"
       ],
       "klchenNormal": true,
@@ -466,8 +457,6 @@
     },
     "init": {
       "allowUsers": [
-        "klchen",
-        "root",
         "root",
         "klchen",
         "remotebuild"
@@ -487,16 +476,15 @@
         "persist"
       ],
       "distributedBuilds": false,
-      "drvPath": "/nix/store/kr841gxjpq289j0qqv8qj44rznsqsvrj-nixos-system-init-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/g2fgwnsmjs61ck11y0gd1d68ja2sclna-nixos-system-init-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
         "https://niri.cachix.org",
         "https://klchen0112.cachix.org",
-        "https://cuda-maintainers.cachix.org",
         "https://deepseek-harness-nix.cachix.org"
       ],
-      "extraTrustedKeysCount": 6,
+      "extraTrustedKeysCount": 5,
       "gameSteam": false,
       "hasLibvaTypo": false,
       "hasRootSwap": true,
@@ -505,6 +493,7 @@
           "batCache",
           "checkFilesChanged",
           "checkLinkTargets",
+          "ensureSshControlMasterDir",
           "installPackages",
           "linkGeneration",
           "onFilesChange",
@@ -530,7 +519,7 @@
         "piTarget": false,
         "skillsCount": 0,
         "sshControlPath": [
-          "/home/klchen/.ssh/cm/%r@%h"
+          "/home/klchen/.ssh/cm/%C"
         ],
         "stateVersion": "26.11",
         "stylixEnable": true,
@@ -550,11 +539,8 @@
         "networkmanager",
         "audio",
         "input",
-        "networkmanager",
         "sound",
         "tty",
-        "wheel",
-        "hermes",
         "docker"
       ],
       "klchenNormal": true,
@@ -616,16 +602,15 @@
       "diskoEnable": true,
       "diskoSubvols": [],
       "distributedBuilds": false,
-      "drvPath": "/nix/store/bmi13w7qr49xqjmvji52hviycnfmy0k8-nixos-system-init-iso-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/xb2h8v7y5wq6n3iq6z8l0wi365nwzvwx-nixos-system-init-iso-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
         "https://niri.cachix.org",
         "https://klchen0112.cachix.org",
-        "https://cuda-maintainers.cachix.org",
         "https://deepseek-harness-nix.cachix.org"
       ],
-      "extraTrustedKeysCount": 6,
+      "extraTrustedKeysCount": 5,
       "gameSteam": false,
       "hasLibvaTypo": false,
       "hasRootSwap": false,
@@ -634,6 +619,7 @@
           "batCache",
           "checkFilesChanged",
           "checkLinkTargets",
+          "ensureSshControlMasterDir",
           "installPackages",
           "linkGeneration",
           "onFilesChange",
@@ -659,7 +645,7 @@
         "piTarget": false,
         "skillsCount": 0,
         "sshControlPath": [
-          "/home/klchen/.ssh/cm/%r@%h"
+          "/home/klchen/.ssh/cm/%C"
         ],
         "stateVersion": "26.11",
         "stylixEnable": true,
@@ -679,11 +665,8 @@
         "networkmanager",
         "audio",
         "input",
-        "networkmanager",
         "sound",
         "tty",
-        "wheel",
-        "hermes",
         "docker"
       ],
       "klchenNormal": true,
@@ -736,16 +719,15 @@
       "diskoEnable": true,
       "diskoSubvols": [],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/32rkdm99dhy3aj92zj73y0vhkvdjqak2-nixos-system-sanjiao-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/y1bvh3pg3xifxdf31q4zw8al6w85lb79-nixos-system-sanjiao-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
         "https://niri.cachix.org",
         "https://klchen0112.cachix.org",
-        "https://cuda-maintainers.cachix.org",
         "https://deepseek-harness-nix.cachix.org"
       ],
-      "extraTrustedKeysCount": 6,
+      "extraTrustedKeysCount": 5,
       "gameSteam": false,
       "hasLibvaTypo": false,
       "hasRootSwap": false,
@@ -754,6 +736,7 @@
           "batCache",
           "checkFilesChanged",
           "checkLinkTargets",
+          "ensureSshControlMasterDir",
           "installPackages",
           "linkGeneration",
           "onFilesChange",
@@ -779,7 +762,7 @@
         "piTarget": false,
         "skillsCount": 0,
         "sshControlPath": [
-          "/home/klchen/.ssh/cm/%r@%h"
+          "/home/klchen/.ssh/cm/%C"
         ],
         "stateVersion": "26.11",
         "stylixEnable": true,
@@ -799,11 +782,8 @@
         "networkmanager",
         "audio",
         "input",
-        "networkmanager",
         "sound",
         "tty",
-        "wheel",
-        "hermes",
         "docker"
       ],
       "klchenNormal": true,

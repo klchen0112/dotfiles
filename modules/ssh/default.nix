@@ -2,9 +2,15 @@
   den.aspects.ssh.homeManager =
     {
       config,
+      lib,
+      pkgs,
       ...
     }:
     {
+      home.activation.ensureSshControlMasterDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run ${pkgs.coreutils}/bin/mkdir -p -m 0700 ${lib.escapeShellArg "${config.home.homeDirectory}/.ssh/cm"}
+      '';
+
       programs.ssh = {
         enable = true;
 
@@ -25,7 +31,7 @@
             ServerAliveCountMax = 6;
             Compression = true;
             ControlMaster = "auto";
-            ControlPath = "${config.home.homeDirectory}/.ssh/cm/%r@%h";
+            ControlPath = "${config.home.homeDirectory}/.ssh/cm/%C";
             ControlPersist = "10m";
           };
 
