@@ -38,6 +38,7 @@
 
         programs.ruff-format.enable = true;
         settings.global.excludes = [
+          "archive/**"
           "*.org"
           "*.png"
           "*.conf"
