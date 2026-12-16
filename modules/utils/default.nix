@@ -12,11 +12,7 @@
       services.gpg-agent = {
         enable = false;
         pinentry = {
-          package =
-            if pkgs.stdenv.hostPlatform.isLinux then
-              pkgs.pinentry-gnome3
-            else
-              pkgs.pinentry_mac;
+          package = if pkgs.stdenv.hostPlatform.isLinux then pkgs.pinentry-gnome3 else pkgs.pinentry_mac;
           program = if pkgs.stdenv.hostPlatform.isLinux then "pinentry-gnome3" else "pinentry-mac";
         };
         enableSshSupport = true;

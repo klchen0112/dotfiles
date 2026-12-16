@@ -17,41 +17,41 @@
       }:
       let
         orgWikiMcp = import ../../../lib/org-wiki-mcp.nix { inherit pkgs; };
-      json = name: value: pkgs.writeText name (builtins.toJSON value);
-      catalog = json "marketplace.json" {
-        name = "org-wiki-local";
-        interface.displayName = "Org Wiki";
-        plugins = [
-          {
-            name = "org-wiki-memory";
-            source = {
-              source = "local";
-              path = "./plugins/org-wiki-memory";
-            };
-            policy = {
-              installation = "AVAILABLE";
-              authentication = "ON_INSTALL";
-            };
-            category = "Productivity";
-          }
-        ];
-      };
-      manifest = json "plugin.json" {
-        name = "org-wiki-memory";
-        version = "0.1.2";
-        description = "Search and maintain project decisions and personal preferences in your local Org wiki.";
-        mcpServers = "./.mcp.json";
-        requires_local_executor = true;
-        interface.displayName = "Org Wiki Memory";
-      };
-      mcp = json "mcp.json" {
-        mcpServers.org_wiki_desktop = {
-          # 服务由常驻的 org-wiki-mcp 代理暴露，这里只连地址。
-          type = "streamable-http";
-          url = orgWikiMcp.url;
+        json = name: value: pkgs.writeText name (builtins.toJSON value);
+        catalog = json "marketplace.json" {
+          name = "org-wiki-local";
+          interface.displayName = "Org Wiki";
+          plugins = [
+            {
+              name = "org-wiki-memory";
+              source = {
+                source = "local";
+                path = "./plugins/org-wiki-memory";
+              };
+              policy = {
+                installation = "AVAILABLE";
+                authentication = "ON_INSTALL";
+              };
+              category = "Productivity";
+            }
+          ];
         };
-      };
-      marketplaceDir = "${config.xdg.dataHome}/org-wiki-chatgpt";
+        manifest = json "plugin.json" {
+          name = "org-wiki-memory";
+          version = "0.1.2";
+          description = "Search and maintain project decisions and personal preferences in your local Org wiki.";
+          mcpServers = "./.mcp.json";
+          requires_local_executor = true;
+          interface.displayName = "Org Wiki Memory";
+        };
+        mcp = json "mcp.json" {
+          mcpServers.org_wiki_desktop = {
+            # 服务由常驻的 org-wiki-mcp 代理暴露，这里只连地址。
+            type = "streamable-http";
+            url = orgWikiMcp.url;
+          };
+        };
+        marketplaceDir = "${config.xdg.dataHome}/org-wiki-chatgpt";
       in
       {
         # The installer canonicalizes the catalog root and copies only regular plugin files.

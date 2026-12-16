@@ -78,8 +78,7 @@ in
 
         # llama-server systemd user service
         systemd.user.services.llama-server = {
-          Unit = mkLlamaUnit "llama-server: local LLM inference server"
-            "${config.home.homeDirectory}/model/Ornith-1.0-9B-NVFP4-MTP-GGUF/ornith-1.0-9b-NVFP4-MTP.gguf";
+          Unit = mkLlamaUnit "llama-server: local LLM inference server" "${config.home.homeDirectory}/model/Ornith-1.0-9B-NVFP4-MTP-GGUF/ornith-1.0-9b-NVFP4-MTP.gguf";
 
           Service = {
             Type = "simple";
@@ -122,9 +121,7 @@ in
 
         # llama-server systemd user service (rocm)
         systemd.user.services.llama-server-rocm = {
-          Unit = mkLlamaUnit
-            "llama-server: local LLM inference server (Ornith-1.5-35B-A3B-Heretic-MTP-APEX)"
-            "${config.home.homeDirectory}/model/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GGUF/Ornith-35B.ini";
+          Unit = mkLlamaUnit "llama-server: local LLM inference server (Ornith-1.5-35B-A3B-Heretic-MTP-APEX)" "${config.home.homeDirectory}/model/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GGUF/Ornith-35B.ini";
 
           Service =
             let
@@ -174,9 +171,7 @@ in
 
         # llama-server systemd user service (vulkan)
         systemd.user.services.llama-server-vulkan = {
-          Unit = mkLlamaUnit
-            "llama-server: local LLM inference server (Ornith-1.0-35B-MTP-APEX-I-Compact-Vulkan)"
-            "${config.home.homeDirectory}/model/llama-models.ini";
+          Unit = mkLlamaUnit "llama-server: local LLM inference server (Ornith-1.0-35B-MTP-APEX-I-Compact-Vulkan)" "${config.home.homeDirectory}/model/llama-models.ini";
 
           Service =
             let
