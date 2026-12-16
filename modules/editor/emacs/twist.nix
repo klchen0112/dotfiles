@@ -30,5 +30,11 @@
         serviceIntegration.enable = true;
         emacsclient.enable = true;
       };
+      # 仅在 Linux 桌面已启用 xdg.mimeApps 时生效；覆盖 zen-browser 抢占的 text/plain 与 application/json 默认关联，
+      # 使 Ghostty 中点击 file:// 本地代码/文本链接用 emacsclient 打开，同时不影响无桌面主机和 Darwin。
+      xdg.mimeApps.defaultApplications = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+        "text/plain" = lib.mkForce [ "emacsclient.desktop" ];
+        "application/json" = lib.mkForce [ "emacsclient.desktop" ];
+      };
     };
 }
