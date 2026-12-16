@@ -182,7 +182,7 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/is4xbsbp6gq86mr4i4b26lqz3xvg6cdd-nixos-system-a99r50-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/4lawchbpnz0lqd9b8rwapy4ngy1q9jj7-nixos-system-a99r50-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
@@ -198,6 +198,7 @@
       "hm": {
         "activationNames": [
           "agent-skills",
+          "antigravityHooks",
           "antigravityOrgWikiMemory",
           "antigravityPermissions",
           "batCache",
