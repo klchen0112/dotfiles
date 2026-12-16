@@ -24,7 +24,7 @@
 | Phase | Skill | Status | Artifact | Date |
 |---|---|---|---|---|
 | 1 | working-with-legacy-code | done | TESTING.md, TECH-DEBT.md, PERFORMANCE.md | 2026-12-16 |
-| 2 | clean-architecture | pending | ARCHITECTURE.md | |
+| 2 | clean-architecture | done | ARCHITECTURE.md | 2026-12-16 |
 | 3 | software-design-philosophy | pending | TECH-DEBT.md | |
 | 4 | refactoring-patterns | pending | TECH-DEBT.md, TESTING.md | |
 | 5 | system-design | pending | PERFORMANCE.md, ARCHITECTURE.md | |
@@ -46,7 +46,10 @@ and the date — otherwise the next session cannot tell what it is waiting for.
 | 2026-12-16 | Phase 1 | D1 = 选项 1：6 台可离线 Linux 主机 + `mbp-m1` 系统级作为即刻安全网；`wsl-nixos` 与 `mbp-m1` HM 进 Characterization Backlog | 避免被未缓存 GitHub 401 阻塞结构阶段，同时锁定 7 个核心目标的行为 |
 | 2026-12-16 | Phase 1 | D2 = 选项 1：以 `scripts/check-characterization.sh` + `check-flake-file` + `nix path-info` 为基准工具并采纳阶段预算（`a99r50` ≤25s, `sanjiao`/`initIso` ≤6s, warnings→0, 极简机剥离冗余服务, 重构期快照 diff=0） | 所有优化前后数据可复现、可比对，未改善基线的改动一律回退 |
 | 2026-12-16 | Phase 1 | D3 = 选项 1：13 项既有缺陷原样锁定并记入 `TECH-DEBT.md`，不混入 Phase 1 修复；落地 3 份文档与只读快照脚本 | 遵循 `working-with-legacy-code` 的 cover-and-modify 原则，结构与行为变更分离 |
+| 2026-12-16 | Phase 2 | P2-D1=1, P2-D2=1, P2-D3=1, P2-D4=1（详见 `ARCHITECTURE.md`） | 用原生 `users.<user>.includes` + `.homeManager` 消除双开关；剥离极简机重型服务、移除静默失效 `flatpak`；拆分纯结构（2A）与边界修复（2B）两批原子提交 |
+| 2026-12-16 | Phase 2 | 桌面与 GPU 解耦：`niri` 剥离 NVIDIA 变量，抽取 GPU 无关 `linux-desktop-home` 供 `a99r50` 与 AMD `i12400` 共享 | 消除 `niri` 对 NVIDIA 硬件的隐式耦合及 `LIBVA_RIVER_NAME` 拼写错，`i12400` 保持当前等价并可两行启用 AMD Wayland 桌面 |
 
 ## Next Actions
-- [ ] 确认进入 Phase 2（`clean-architecture`）：梳理 `den` 的 host/user/role 边界与单开关真源设计，拆分 `init-storage` (user, 2026-12-16)
+- [ ] 确认进入 Phase 3（software-design-philosophy）：抽取参数化 `disko`/`btrfs` 模板、按保守策略处理死模块/本地包、规整 `modules/llm/` (user, 2026-12-16)
+- [ ] 按需为 `i12400` 开启 AMD Wayland 桌面（仅需在主机侧加入 `niri` 与 `linux-desktop-home`） (user, optional)
 - [ ] 用户侧在方便时执行 `just switch` 刷新 `/etc/nix/access-tokens.conf`，以便后续补齐 `wsl-nixos` 快照 (user, TBD)
