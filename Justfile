@@ -9,14 +9,27 @@ default:
 update:
     nix flake update
 
-# Lint nix files
+# Format tracked files in place via treefmt
 [group('dev')]
-lint:
+fmt:
     nix fmt
 
-# Check nix flake
+# Read-only format & shell lint check (never mutates tracked files)
+[group('dev')]
+lint:
+    nix build --no-link ".#checks.$(nix eval --raw --impure --expr builtins.currentSystem).treefmt"
+    shellcheck scripts/*.sh
+
+# Run offline script tests, characterization snapshot, and flake-file check
+[group('dev')]
+test:
+    bash scripts/test-scripts.sh
+    bash scripts/check-characterization.sh
+
+# Check nix flake (after local offline tests)
 [group('dev')]
 check:
+    just test
     nix flake check
 
 # Manually enter dev shell
@@ -43,7 +56,7 @@ switch-linux HOST=`hostname`:
 
 [group('dev')]
 disko-install arg1:
-    sudo nix  --experimental-features "nix-command flakes" --accept-flake-config run 'github:nix-community/disko/latest#disko-install' -- --write-efi-boot-entries --flake '.#init' --disk main {{ arg1 }} 
+    sudo nix --experimental-features "nix-command flakes" --accept-flake-config run --inputs-from . 'disko#disko-install' -- --write-efi-boot-entries --flake '.#init' --disk main {{ arg1 }}
 
 # Build init live ISO image (output: result/iso/*.iso)
 [group('dev')]
@@ -61,12 +74,18 @@ create-subvolumes *NAMES:
     sudo bash scripts/create-subvolumes.sh {{ NAMES }}
 
 [group('dev')]
-gen:
+gen HOST='init':
     nixos-generate-config --root /tmp/config --no-filesystems
-    cp /tmp/config/etc/nixos/hardware-configuration.nix ./configurations/nixos/init/
+    cp /tmp/config/etc/nixos/hardware-configuration.nix ./modules/hosts/{{ HOST }}/
 
 write:
     nix run .#write-flake
 
-deploy:
-    deploy --skip-checks --interactive-sudo true
+# Deploy with mandatory offline characterization + script safety gate
+deploy *ARGS:
+    just test
+    deploy --skip-checks --interactive-sudo true {{ ARGS }}
+
+# Deploy with full remote deploy-rs flake checks
+deploy-strict *ARGS:
+    deploy --interactive-sudo true {{ ARGS }}

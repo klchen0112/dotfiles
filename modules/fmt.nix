@@ -46,6 +46,9 @@
           "*/makefile"
           "*.age"
           "secrets/**"
+          "docs/baselines/**"
+          "*.md"
+          "**/.gitignore"
           ".vscode/settings.json"
         ];
         settings.global.on-unmatched = "warn";
