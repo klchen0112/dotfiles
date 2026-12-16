@@ -41,4 +41,4 @@
 
 | Change | Before | After | Verdict (keep/revert) | Date |
 |---|---|---|---|---|
-| _暂无（Phase 1 仅建基线）_ | — | — | — | — |
+| 清理 0 引用死包 `graphify`、替换 `nvtopPackages` → `nvtop` 并配置 `stylix.enableReleaseChecks = false`（Phase 3–4） | 6 台可离线 NixOS 主机共 `12` 条求值警告 | `0` 条 `evaluation warning:`（6 台 NixOS `toplevel` + `initIso.isoImage` + `mbp-m1` 实测） | keep | 2026-12-16 |

@@ -25,8 +25,9 @@
 - [ ] `mbp-m1` Home Manager 子树求值快照在 macOS 实机补齐 (high risk, P2, user — 在 Linux 端受 `paneru` 未缓存与 `init.el` 平台不匹配限制)
 - [ ] `scripts/iso-burn.sh` 模拟命令安全测试：覆盖分区路径、系统关键盘挂载、忙碌设备卸载失败与正常目标四类场景 (high risk, P1, agent — 计划于 Phase 7 落地)
 - [ ] `scripts/create-subvolumes.sh` 模拟/干跑测试：覆盖错误设备、`subvolid=5` 校验、幂等重跑与 `DRY_RUN=1` 零写入 (high risk, P1, agent — 计划于 Phase 7 落地)
-- [ ] `modules/llm/hermes-agent.nix` `hermesEnvAfterSops` 激活脚本测试：覆盖 `dry-run` 零写入、幂等覆盖与缺文件保留旧 `.env` (medium risk, P2, agent — 计划于 Phase 4 / Phase 7 落地)
+- [ ] [hermes-agent.nix](file:///home/klchen/dotfiles/modules/llm/agents/hermes-agent.nix) `hermesEnvAfterSops` 激活脚本测试：覆盖 `dry-run` 零写入、幂等覆盖与缺文件保留旧 `.env` (medium risk, P2, agent — `dry-run`/原子写入修复已于 Phase 4 落地，自动化脚本验证留待 Phase 7)
 
 ## CI Gates
 - **仓库现有 `checks.x86_64-linux`**：`check-flake-file`（已验证通过）、`pre-commit`、`treefmt`（当前 `Justfile` 的 `deploy` 使用 `--skip-checks`，`lint` 直接改写文件且本地 `devShell` 未串联 hook）。
 - **Phase 1 新增本地护栏**：重构期每次提交前必须执行 `bash scripts/check-characterization.sh`（同时跑通黄金快照对比与 `check-flake-file`）；在 Phase 8 将其及格式只读校验接入 `Justfile` 与标准 `nix flake check` 流程。
+- **Phase 4 新增零告警门禁**：6 台可离线 NixOS 主机（`a99r50`、`a2700`、`i12400`、`sanjiao`、`init`、`initIso` + `isoImage`）与 `darwinConfigurations.mbp-m1` 求值 stderr 中的 `evaluation warning:` 数量必须保持 **`0`**。
