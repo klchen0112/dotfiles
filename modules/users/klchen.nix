@@ -7,11 +7,6 @@
   ...
 }:
 let
-  # codex CLI / ChatGPT 桌面应用目前只装在 a99r50 / mbp-m1 上
-  agentHosts = [
-    "a99r50"
-    "mbp-m1"
-  ];
   keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAGszCNQqxT1/s6sYjj1aewvCjaa3D7UwoOM7UD5K+ha klchen0112@mbp-m1"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKx1SNaQZ6v1onDSGz1wNX1W3zIf2KkTERjKGC+k157D klchen@sanjiao"
@@ -76,7 +71,7 @@ in
         ];
         nixpkgs.config.allowUnfree = true;
         nix.settings.trusted-users = [ "klchen" ];
-        home.username = lib.mkDefault " klchen";
+        home.username = lib.mkDefault "klchen";
         home.homeDirectory = lib.mkForce (
           if pkgs.stdenvNoCC.hostPlatform.isDarwin then "/Users/klchen" else "/home/klchen"
         );

@@ -78,9 +78,6 @@ in
           # enabling it is required to make Wayland compositors function properly.
           "nvidia-drm.fbdev=1"
         ];
-        networking.hostName = "${machine}";
-        # Bootloader.
-        boot.loader.systemd-boot.enable = true;
         environment.systemPackages = with pkgs; [
           pciutils
           git
@@ -104,9 +101,6 @@ in
             # intel-media-sdk   # for older GPUs
           ];
         };
-
-        # Don't allow mutation of users outside of the config.
-        users.mutableUsers = false;
 
         hardware.nvidia = {
           modesetting.enable = true;
@@ -138,14 +132,10 @@ in
         networking.firewall.allowedUDPPorts = [
           8080
         ];
-        programs.nix-ld.enable = true;
         programs.nix-ld.libraries = with pkgs; [
-          stdenv.cc.cc
           glibc
           # zlib, glib, etc.
         ];
-
-        users.users.klchen.isNormalUser = true;
       };
 
     nix-builder = {

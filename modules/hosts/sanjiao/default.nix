@@ -9,8 +9,6 @@ in
     users.klchen = {
       # hermes 默认关闭，需要时加入 includes = [ den.aspects.hermes ];
     };
-
-    klchen = { };
   };
 
   den.aspects.${machine} =
@@ -32,15 +30,12 @@ in
           ...
         }:
         {
-          networking.hostName = "${machine}";
-
           imports = [
             inputs.nixos-hardware.nixosModules.common-cpu-intel
             # offload
             inputs.nixos-hardware.nixosModules.common-pc-ssd
             inputs.srvos.nixosModules.mixins-terminfo
           ];
-          boot.loader.systemd-boot.enable = true;
           boot.loader.efi.canTouchEfiVariables = true;
           networking.networkmanager.enable = true;
 

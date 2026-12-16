@@ -19,8 +19,6 @@ in
       }:
       {
         nixpkgs.hostPlatform = "x86_64-linux";
-        # Bootloader.
-        boot.loader.systemd-boot.enable = lib.mkDefault true;
 
         environment.systemPackages = with pkgs; [
           just
@@ -28,8 +26,6 @@ in
           pciutils
           neovim
         ];
-        # Don't allow mutation of users outside of the config.
-        users.mutableUsers = false;
         zramSwap.enable = true;
       };
   };

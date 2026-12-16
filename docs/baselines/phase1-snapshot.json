@@ -182,7 +182,7 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/4lawchbpnz0lqd9b8rwapy4ngy1q9jj7-nixos-system-a99r50-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/58jb7qs1x1d0rik98hyqcrpy8sz6flqp-nixos-system-a99r50-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",

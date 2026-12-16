@@ -1,18 +1,19 @@
 {
   den,
-  inputs,
   ...
 }:
 {
-  den.aspects.google.homeManager =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-    let
-      orgWikiMcp = import ../../lib/org-wiki-mcp.nix { inherit pkgs; };
+  den.aspects.google = {
+    includes = [ den.aspects.llm-agents ];
+    homeManager =
+      {
+        config,
+        lib,
+        pkgs,
+        ...
+      }:
+      let
+        orgWikiMcp = import ../../../lib/org-wiki-mcp.nix { inherit pkgs; };
       antigravityAllowedCommands = [
         # 只读目录结构与文件元信息（不读文件内容，不含写/删/执行参数）
         "command(ls)"
@@ -181,30 +182,28 @@
 
         mv -f -- "$tmpFile" "$hooksConfig"
       '';
-    in
-    {
-      nixpkgs.overlays = [
-        inputs.llm-agents.overlays.shared-nixpkgs
-      ];
-      home.packages = [
-        pkgs.llm-agents.antigravity-cli
-        pkgs.llm-agents.antigravity-hub
-      ];
-      programs.agent-skills.targets.antigravity = {
-        enable = true;
-        structure = "copy-tree"; # Antigravity 目录扫描可能跳过目录级 symlink，使用实体拷贝
+      in
+      {
+        home.packages = [
+          pkgs.llm-agents.antigravity-cli
+          pkgs.llm-agents.antigravity-hub
+        ];
+        programs.agent-skills.targets.antigravity = {
+          enable = true;
+          structure = "copy-tree"; # Antigravity 目录扫描可能跳过目录级 symlink，使用实体拷贝
+        };
+        # 服务由常驻的 org-wiki-mcp 代理暴露，这里只合并写入 URL，保留手工添加的其他 MCP 条目。
+        home.activation.antigravityOrgWikiMemory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          run ${updateAntigravityMcp}
+        '';
+        # 合并写入只读结构类与只读 Nix 命令的自动批准白名单，保留手工添加的规则与其他运行时配置。
+        home.activation.antigravityPermissions = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          run ${updateAntigravityPermissions}
+        '';
+        # 修改本地文件后通过 emacsclient --no-wait 自动在 Emacs 中打开（过滤 artifact 目录），保留手工添加的其他 hook。
+        home.activation.antigravityHooks = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          run ${updateAntigravityHooks}
+        '';
       };
-      # 服务由常驻的 org-wiki-mcp 代理暴露，这里只合并写入 URL，保留手工添加的其他 MCP 条目。
-      home.activation.antigravityOrgWikiMemory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run ${updateAntigravityMcp}
-      '';
-      # 合并写入只读结构类与只读 Nix 命令的自动批准白名单，保留手工添加的规则与其他运行时配置。
-      home.activation.antigravityPermissions = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run ${updateAntigravityPermissions}
-      '';
-      # 修改本地文件后通过 emacsclient --no-wait 自动在 Emacs 中打开（过滤 artifact 目录），保留手工添加的其他 hook。
-      home.activation.antigravityHooks = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run ${updateAntigravityHooks}
-      '';
-    };
+  };
 }

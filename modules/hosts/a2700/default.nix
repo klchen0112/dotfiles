@@ -16,7 +16,6 @@ in
       skill
       org-wiki-mcp
     ];
-    klchen = { };
   };
 
   den.aspects.${machine} =
@@ -37,8 +36,6 @@ in
           ...
         }:
         {
-          networking.hostName = "${machine}";
-
           hardware.nvidia = {
             open = false;
             modesetting.enable = true;
@@ -51,7 +48,6 @@ in
           boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-lts-lto-zen4;
 
           # Bootloader.
-          boot.loader.systemd-boot.enable = true;
           boot.loader.efi.canTouchEfiVariables = true;
           networking.networkmanager.enable = true;
           environment.systemPackages = with pkgs; [

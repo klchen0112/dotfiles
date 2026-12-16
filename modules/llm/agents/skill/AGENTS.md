@@ -6,7 +6,7 @@
 - `targets.agents`（`~/.agents/skills`）：在 `modules/llm/agents/skill/default.nix` 中默认开启，作为通用标准目录。
 - 各 agent 专属 target 由对应的 agent 模块自行启用（不要写进 `modules/llm/agents/skill/default.nix`）：
   - `targets.pi`（`~/.pi/agent/skills`）-> `modules/llm/agents/pi.nix`（`den.aspects.pi.homeManager`）
-  - `targets.antigravity`（`~/.gemini/config/skills`）-> `modules/llm/google.nix`（`den.aspects.google.homeManager`）
+  - `targets.antigravity`（`~/.gemini/config/skills`）-> `modules/llm/agents/google.nix`（`den.aspects.google.homeManager`）
   - 后续新增其他 agent 模块（如 `codex`、`claude`、`opencode` 等）时，同样在其各自模块中声明 `programs.agent-skills.targets.<agent>.enable = true;`。
 
 ## 修改时的硬性规范

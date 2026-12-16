@@ -17,7 +17,6 @@ in
       # 启用桌面：加入 linux-desktop-home
       # llm-deploy-vulkan
     ];
-    klchen = { };
   };
 
   den.aspects.${machine} =
@@ -61,8 +60,6 @@ in
         }:
         {
 
-          networking.hostName = "${machine}";
-
           imports = [
             inputs.nixos-hardware.nixosModules.common-cpu-intel
             # offload
@@ -72,7 +69,6 @@ in
 
           ];
           # Bootloader.
-          boot.loader.systemd-boot.enable = true;
           boot.loader.efi.canTouchEfiVariables = true;
           networking.networkmanager.enable = true;
           environment.systemPackages = with pkgs; [
