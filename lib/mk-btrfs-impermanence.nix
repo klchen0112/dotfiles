@@ -8,15 +8,12 @@
 #   Invariant: top-level keys in `extraSubvolumes` are also ensured to exist on boot
 #   during initrd `@root` rollback so their systemd `.mount` units never fail.
 # - keepDays: Retention window (in days) for archived `old_roots/*` snapshots (default 30).
-# - recursiveDelete / duplicateOuterSwap: Transitional Commit-3A equivalence flags.
 {
   inputs,
   device ? "/dev/nvme0n1",
   swapSize ? "32G",
   extraSubvolumes ? { },
   keepDays ? 30,
-  recursiveDelete ? true,
-  duplicateOuterSwap ? true,
 }:
 { lib, ... }:
 let
@@ -64,7 +61,9 @@ in
         echo ">>> [Rollback] snapshot current / to ${old_roots}/$timestamp"
         btrfs subvolume snapshot -r ${mount_p}/${root_subvol} ${mount_p}/${old_roots}/$timestamp
         echo ">>> [Rollback] delete old root subvolume"
-        btrfs subvolume delete ${lib.optionalString recursiveDelete "-R "}${mount_p}/${root_subvol}
+        # -R：@root 里可能有嵌套子卷（/tmp、/srv、/var/tmp 等），普通 delete 会
+        # 报 "Directory not empty" 导致回滚静默失败；必须递归删除
+        btrfs subvolume delete -R ${mount_p}/${root_subvol}
       fi
 
       echo ">>> [Rollback] create fresh root subvolume"
@@ -177,13 +176,6 @@ in
             }
             // extraSubvolumes;
             mountpoint = "/partition-root";
-          }
-          // lib.optionalAttrs duplicateOuterSwap {
-            swap = {
-              swapfile = {
-                size = swapSize;
-              };
-            };
           };
         };
       };

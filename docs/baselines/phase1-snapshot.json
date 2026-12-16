@@ -30,7 +30,7 @@
         "remotebuild"
       ],
       "bluetooth": false,
-      "btrfsDeleteRecursive": false,
+      "btrfsDeleteRecursive": true,
       "btrfsRollback": true,
       "buildMachines": [],
       "cudaSupport": false,
@@ -44,7 +44,7 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/qmfq39m1a5cqghcxk35g7q0dyichr3ir-nixos-system-a2700-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/gsj19vi3lwmcxj5mxrqjv4n3n6bgqkax-nixos-system-a2700-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
@@ -182,7 +182,7 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/3sgpx90ah8x9qbfzfq9ahw3adnf12cnb-nixos-system-a99r50-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/c104365rxlypk8047j66dqjf1aj69bdd-nixos-system-a99r50-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
@@ -325,7 +325,7 @@
         "remotebuild"
       ],
       "bluetooth": false,
-      "btrfsDeleteRecursive": false,
+      "btrfsDeleteRecursive": true,
       "btrfsRollback": true,
       "buildMachines": [
         {
@@ -345,7 +345,7 @@
         "persist"
       ],
       "distributedBuilds": true,
-      "drvPath": "/nix/store/5mifv79qvh68nkh6is6f8j4081fc9rkj-nixos-system-i12400-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/md7kd1ks3h281gvbzrjqq68sp5z0wyh5-nixos-system-i12400-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",
@@ -486,7 +486,7 @@
         "persist"
       ],
       "distributedBuilds": false,
-      "drvPath": "/nix/store/sfkbh1hj27mm3ycigcshxiaqy48mn39x-nixos-system-init-27.05.20261129.e713fda.drv",
+      "drvPath": "/nix/store/kr841gxjpq289j0qqv8qj44rznsqsvrj-nixos-system-init-27.05.20261129.e713fda.drv",
       "extraSubstituters": [
         "https://cuda-maintainers.cachix.org",
         "https://cache.numtide.com",

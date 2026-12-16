@@ -4,6 +4,5 @@
     inherit inputs;
     device = "/dev/nvme0n1";
     swapSize = "32G";
-    recursiveDelete = false;
   };
 }
