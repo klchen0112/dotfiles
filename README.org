@@ -1,144 +1,106 @@
 * Overview
 
+基于 Nix Flakes（`den`、`flake-file`、`import-tree`、`home-manager`、`nix-darwin`、`disko`、`impermanence`、`sops-nix`、`deploy-rs`）的多主机、跨平台声明式工作站与基础设施配置仓库，管理 `a99r50`、`a2700`、`i12400`、`sanjiao`、`wsl-nixos`、`init`、`initIso` 与 `mbp-m1` 共 8 个目标。
 
-|                         | Mac                       | Linux              |
-| Window Manager          | hammersponn paperwm.spoon | niri               |
-| Status Bar              | sketchybar                | waybar             |
-| Terminal Emulator       | ghostty                   | ghostty            |
-| Application Runner      | spotlight                 | noctalia           |
-| Notification Manager    |                           |                    |
-| Editors                 | Emacs,VSCode              | Emacs              |
-| Color scheme            | Stylix                    | stylix             |
-| Input method framework  | Squirrel                  | fcitx5 with rime   |
-| System resource monitor | btop                      |                    |
-| Shell                   | nushell + starship        | nushell + starship |
+|                         | Mac                    | Linux            |
+|-------------------------+------------------------+------------------|
+| Window Manager          | paneru / hammerspoon   | niri             |
+| Shell / Bar             | macOS + paneru         | noctalia         |
+| Terminal Emulator       | ghostty                | ghostty          |
+| Application Runner      | spotlight              | noctalia         |
+| Editors                 | Emacs (twist), VSCode  | Emacs (twist)    |
+| Color scheme            | Stylix                 | Stylix           |
+| Input method framework  | Squirrel               | fcitx5 with rime |
+| System resource monitor | btop                   | btop / nvtop     |
+| Shell                   | nushell + starship     | nushell + starship |
 
 ** Directory
-#+begin_src shell
 
-  .
-├── assets
-├── hsts
-├── modules
-│   ├── access-tokens
-│   ├── aria2
-│   ├── bar
-│   ├── browser
-│   │   ├── chrome
-│   │   └── zen
-│   ├── common
-│   ├── darwin
-│   ├── de
-│   │   ├── aero-sketchybar
-│   │   ├── aerospace
-│   │   ├── cosmic
-│   │   ├── gnome
-│   │   ├── hyprspace
-│   │   ├── niri
-│   │   ├── omniwm
-│   │   └── sway
-│   ├── docker
-│   ├── editor
-│   │   ├── emacs
-│   │   ├── jetbrains
-│   │   └── vscode
-│   ├── flake
-│   ├── flatpak
-│   ├── fonts
-│   ├── git
-│   ├── hammerspoon
-│   │   ├── config
-│   │   └── module
-│   ├── hardware
-│   ├── homebrew
-│   ├── hosts
-│   │   ├── a99r50
-│   │   ├── i12r20
-│   │   ├── init
-│   │   ├── mbp-m1
-│   │   ├── r2070
-│   │   ├── sanjiao
-│   │   └── wsl
-│   ├── i18n
-│   ├── im
-│   ├── inputmethod
-│   ├── keyboard
-│   ├── lang
-│   │   ├── cpp
-│   │   ├── csharp
-│   │   ├── go
-│   │   ├── java
-│   │   ├── json
-│   │   ├── julia
-│   │   ├── k8s
-│   │   ├── latex
-│   │   ├── lua
-│   │   ├── markdown
-│   │   ├── python
-│   │   ├── rust
-│   │   ├── web
-│   │   └── yaml
-│   ├── launcher
-│   │   └── walker
-│   ├── media
-│   ├── network
-│   ├── nix
-│   ├── nix-index
-│   ├── nixos
-│   ├── notes
-│   ├── office
-│   ├── qt
-│   ├── server
-│   ├── shell
-│   │   ├── bash
-│   │   ├── fish
-│   │   ├── nushell
-│   │   ├── starship
-│   │   └── zsh
-│   ├── ssh
-│   ├── stylix
-│   ├── sync
-│   ├── system
-│   ├── terminal-emulator
-│   │   ├── alacritty
-│   │   ├── ghostty
-│   │   ├── kitty
-│   │   └── wezterm
-│   ├── users
-│   ├── utils
-│   └── visualisation
-├── pkgs
-│   └── by-name
-│       ├── hammerspoons
-│       ├── Jigmo
-│       ├── org-reminders
-│       ├── rime-combo-snow-pinyin
-│       ├── sf-mono-liga
-│       ├── SF-Pro
-│       ├── sf-symbols
-│       └── sketchybarhelper
-├── scripts
-└── secrets
+#+begin_src shell
+.
+├── archive/                  # 暂时停用但保留参考的历史模块与本地包（import-tree 跳过）
+├── assets/                   # 文档图片资源
+├── docs/                     # 架构、测试、性能、可靠性、技术债与优化台账
+├── lib/
+│   ├── mk-btrfs-impermanence.nix  # Btrfs + @root 滚动回滚 + Impermanence 构造器
+│   └── org-wiki-mcp.nix
+├── modules/
+│   ├── de/                   # niri, paneru
+│   ├── editor/               # emacs (twist), vscode
+│   ├── hardware/             # nvidia 等硬件解耦模块
+│   ├── hosts/                # 组合根：a2700, a99r50, i12400, init(+initIso), mbp-m1, sanjiao, wsl
+│   ├── k3s/                  # k3s 单机 / GPU / 集群节点
+│   ├── lang/                 # java, k8s, python
+│   ├── llm/
+│   │   ├── agents/           # agent CLI、Hermes、org-wiki-mcp、skills 路由
+│   │   └── serving/          # vllm、agentgateway、strata、llama-cpp (CUDA/ROCm/Vulkan)
+│   ├── nix/                  # cache、remote builders、gc、github-token、channel
+│   ├── shell/                # bash, nushell, starship, zsh
+│   ├── stylix/               # 统一主题（enableReleaseChecks = false）
+│   ├── terminal-emulator/    # ghostty, kitty
+│   ├── users/                # klchen（极简全主机基线 + 宿主投递）, root
+│   ├── defaults.nix          # 全局默认策略（无具体用户/主机假设）
+│   ├── den.nix               # den 宿主/用户转发与配置映射
+│   ├── deploy-rs.nix         # deploy-rs 节点定义
+│   ├── devshell.nix          # nix develop 工具链与 SOPS_AGE_KEY_CMD
+│   ├── fmt.nix               # treefmt-nix + git-hooks 规则
+│   └── pkgs.nix              # pkgs-by-name 与 deploy-rs overlay
+├── pkgs/by-name/             # org-reminders, rime-combo-snow-pinyin
+├── scripts/                  # check-characterization.sh, test-scripts.sh, iso-burn.sh, create-subvolumes.sh
+├── secrets/                  # sops-nix 加密密钥
+├── flake.nix                 # 由 flake-file 自动生成（just write 更新）
+└── Justfile                  # 常用运维、构建、只读检查与安全门禁命令
 #+end_src
+
 ** Mac Desktop
 [[./assets/mac-desktop.png]]
 
-** User / Host roles
+** Architecture: Single Source of Truth
 
-在 =den.hosts.<system>.<host>.users.<user>.roles= 中声明用户需要的 role。
-=modules/den.nix= 会将本机所有用户的 roles 自动合并到 host roles，并去重。
-显式声明的 host roles 仍会合并保留；只属于 host 的 role 不会自动分配给用户。
+所有主机在单一组合根 =modules/hosts/<host>/default.nix= 中显式声明系统级 =includes= 与用户级 =users.<user>.includes=；通用极简基线由 =modules/users/klchen.nix= 提供，能力模块统一暴露标准的 =.homeManager= / =.nixos= / =.darwin= class。
 
 #+begin_src nix
   den.hosts.x86_64-linux.example = {
-    roles = [ "host-only" ];
-    users.klchen.roles = [ "python" "llm-agents" ];
+    users.klchen.includes = with den.aspects; [
+      linux-desktop-home # GPU 无关桌面用户组合包
+      python
+      pi
+    ];
   };
-  # 最终 host.roles 包含 host-only、python、llm-agents。
+
+  den.aspects.example.includes = with den.aspects; [
+    niri
+    nvidia
+    nix
+    sops
+  ];
 #+end_src
 
-禁用某个用户的 role 时，从该用户的 roles 中删除或注释即可；
-只删除 host 中的条目不会禁用用户声明的 role。
+- 存储布局与回滚：使用 Btrfs + =@root= 开机回滚 + Impermanence 的主机统一调用 =lib/mk-btrfs-impermanence.nix=。
+- 修改任何 =flake-file.inputs= 或 =nixConfig= 后执行 =just write= 同步刷新 =flake.nix=。
+
+** Common Commands
+
+| 命令 | 用途 |
+|---|---|
+| =just switch= | 对当前主机执行 =nixos-rebuild switch --sudo= 或 =darwin-rebuild switch= |
+| =just test= | 运行 =scripts/test-scripts.sh=（11 项模拟测试）与 =scripts/check-characterization.sh=（黄金快照 + =check-flake-file=） |
+| =just lint= | 只读检查：沙箱运行 =treefmt= check + =shellcheck scripts/*.sh=（绝不改写文件） |
+| =just fmt= | 按 =modules/fmt.nix= 原地格式化仓库文件 |
+| =just write= | 重新生成 =flake.nix=（=nix run .#write-flake=） |
+| =just iso= | 构建 =initIso= 安装镜像（=result/iso/*.iso=） |
+| =just iso-burn DEVICE= | 将镜像安全烧录到指定整盘 USB 设备（含系统盘/分区拦截与挂载校验） |
+| =just create-subvolumes= | 在已运行主机按声明幂等创建并挂载 Btrfs 子卷（如 =docker=） |
+| =just deploy= | 先执行 =just test= 安全门禁，再通过 =deploy-rs= 发布 |
+
+** Documentation
+
+- 架构分层与边界决策：[[./docs/ARCHITECTURE.md][docs/ARCHITECTURE.md]]
+- 特征快照与测试门禁：[[./docs/TESTING.md][docs/TESTING.md]]
+- 性能基线与剖析结论：[[./docs/PERFORMANCE.md][docs/PERFORMANCE.md]]
+- 可靠性审计与恢复机制：[[./docs/RELIABILITY.md][docs/RELIABILITY.md]]
+- 技术债台账与工程约定：[[./docs/TECH-DEBT.md][docs/TECH-DEBT.md]]
+- 系统性优化演进记录：[[./docs/ARCHITECTURE-OPTIMIZATION-PLAN.md][docs/ARCHITECTURE-OPTIMIZATION-PLAN.md]]
 
 * Installation
 ** Nix Darwin Installation
@@ -156,10 +118,9 @@ echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
   nix-env -iA nixpkgs.git
   git clone https://github.com/klchen0112/dotfiles path/to/config
   cd path/to/config
-  # change your username in flake.nix
 
-  # for rebuild
-  make up
+  # 激活配置
+  just switch
 #+end_src
 
 * Thanks
