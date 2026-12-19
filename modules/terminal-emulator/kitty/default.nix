@@ -2,6 +2,8 @@
   den.aspects.kitty.homeManager =
     {
       pkgs,
+      config,
+      lib,
       ...
     }:
     {
@@ -11,6 +13,19 @@
       };
       programs.kitty = {
         enable = true;
+        extraConfig = lib.mkAfter (
+          with config.lib.stylix.colors.withHashtag;
+          ''
+            # Base24 bright ANSI colors (and align color8 with base03, see stylix#1411)
+            color8 ${base03}
+            color9 ${bright-red}
+            color10 ${bright-green}
+            color11 ${bright-yellow}
+            color12 ${bright-blue}
+            color13 ${bright-magenta}
+            color14 ${bright-cyan}
+          ''
+        );
         environment = {
           LANG = "en_US.UTF-8";
           LC_ALL = "en_US.UTF-8";

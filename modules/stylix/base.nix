@@ -1,6 +1,7 @@
 let
   # https://github.com/kiennq/modus-zenburn/blob/main/modus-zenburn.el
   dark = {
+    system = "base24";
     name = "Modus Zenburn";
     variant = "dark";
     author = "Kien Nguyen";
@@ -20,8 +21,17 @@ let
     base0D = "ace0e3"; # blue
     base0E = "e5aad2"; # magenta
     base0F = "dca3a3"; # red-warmer
+    base10 = "2b2b2b"; # fringe / bg-mode-line-active (darker background)
+    base11 = "1f1f1f"; # darkest background
+    base12 = "f8caca"; # red-intense (bright red)
+    base13 = "faeec8"; # bright yellow
+    base14 = "bfebbf"; # green-intense (bright green)
+    base15 = "b5eff2"; # bright cyan
+    base16 = "bde0f3"; # blue-intense (bright blue)
+    base17 = "f5c7e6"; # bright magenta
   };
   light = {
+    system = "base24";
     name = "Modus Zenburn Light";
     variant = "light";
     author = "Kien Nguyen";
@@ -41,6 +51,14 @@ let
     base0D = "2f4b5e"; # blue
     base0E = "663a57"; # magenta
     base0F = "653434"; # red-faint
+    base10 = "fcfbf9"; # lighter background
+    base11 = "ffffff"; # lightest background
+    base12 = "402121"; # red-intense (bright red)
+    base13 = "574300"; # yellow-intense (bright yellow)
+    base14 = "274f2f"; # green-intense (bright green)
+    base15 = "2a5050"; # cyan-intense (bright cyan)
+    base16 = "2c4454"; # blue-faint (bright blue)
+    base17 = "62314f"; # magenta-intense (bright magenta)
   };
   cfg =
     scheme:
@@ -55,6 +73,7 @@ let
         # 主 nixpkgs 跟踪 rolling nixpkgs-weekly，关闭与 Stylix 固定发布分支的版本不一致告警
         enableReleaseChecks = false;
         base16Scheme = lib.mkDefault scheme;
+        polarity = lib.mkDefault scheme.variant;
         opacity = {
           applications = 0.9;
           terminal = 0.9;
