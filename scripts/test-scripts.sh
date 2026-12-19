@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline mock test suite for destructive disk scripts and hermesEnvAfterSops contract.
+# Offline mock test suite for destructive disk scripts.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -330,103 +330,8 @@ run_create_subvolumes_tests() {
   fi
 }
 
-run_hermes_env_tests() {
-  local hermes_nix="$REPO_ROOT/modules/llm/agents/hermes-agent.nix"
-
-  # 1. Static contract check against modules/llm/agents/hermes-agent.nix
-  if grep -Fq 'home.activation.hermesEnvAfterSops' "$hermes_nix" \
-      && grep -Fq "run \${writeHermesEnv}" "$hermes_nix" \
-      && grep -Fq "chmod 0600 -- \"\$tmpFile\"" "$hermes_nix" \
-      && grep -Fq "mv -f -- \"\$tmpFile\" \"\$dest\"" "$hermes_nix"; then
-    pass "hermesEnvAfterSops: atomic writeHermesEnv + HM run wrapper contract present"
-  else
-    fail "hermesEnvAfterSops: missing expected activation contract in $hermes_nix"
-    return
-  fi
-
-  local hroot="$TMP_ROOT/hermes"
-  mkdir -p "$hroot/home"
-  local env_base="$hroot/env-base"
-  printf 'BASE_KEY=from-nix\n' > "$env_base"
-  local dest="$hroot/home/.env"
-  printf 'OLD_SECRET=keep-me\n' > "$dest"
-  chmod 0600 "$dest"
-
-  cat > "$hroot/write-hermes-env.sh" <<'EOF'
-#!/usr/bin/env bash
-set -euo pipefail
-umask 077
-
-dest="$1"
-env_base="$2"
-shift 2
-
-mkdir -p -- "$(dirname "$dest")"
-tmpFile=$(mktemp "$(dirname "$dest")/.env.XXXXXX")
-trap 'rm -f -- "$tmpFile"' EXIT
-
-cp -- "$env_base" "$tmpFile"
-for f in "$@"; do
-  if [ -r "$f" ]; then
-    printf '\n' >> "$tmpFile"
-    cat -- "$f" >> "$tmpFile"
-  else
-    echo "hermes-agent: WARNING cannot read environmentFile $f" >&2
-  fi
-done
-
-if [[ "${MOCK_FAIL_BEFORE_MV:-0}" == "1" ]]; then
-  exit 1
-fi
-
-chmod 0600 -- "$tmpFile"
-mv -f -- "$tmpFile" "$dest"
-EOF
-  chmod +x "$hroot/write-hermes-env.sh"
-
-  hm_run() {
-    if [[ "${DRY_RUN:-0}" == "1" ]]; then
-      echo "Dry run: $*"
-      return 0
-    fi
-    "$@"
-  }
-
-  # 2. DRY_RUN=1 preserves pre-existing .env untouched
-  DRY_RUN=1 hm_run "$hroot/write-hermes-env.sh" "$dest" "$env_base" >/dev/null
-  if [[ "$(cat "$dest")" == "OLD_SECRET=keep-me" ]]; then
-    pass "hermesEnvAfterSops: dry-run preserves existing .env untouched"
-  else
-    fail "hermesEnvAfterSops: dry-run modified .env"
-  fi
-
-  # 3. Idempotent write + mode 0600 + warning on missing file + atomic preservation on pre-mv failure
-  local sops_secret="$hroot/sops-secret"
-  printf 'TELEGRAM_TOKEN=abc123\n' > "$sops_secret"
-  local stderr_out=""
-  stderr_out="$(DRY_RUN=0 hm_run "$hroot/write-hermes-env.sh" "$dest" "$env_base" "$sops_secret" "$hroot/missing-secret" 2>&1 >/dev/null)"
-  local perm leftovers
-  perm="$(stat -c '%a' "$dest")"
-  leftovers="$(find "$hroot/home" -maxdepth 1 -name '.env.*' -print)"
-
-  local rc_fail=0
-  MOCK_FAIL_BEFORE_MV=1 DRY_RUN=0 hm_run "$hroot/write-hermes-env.sh" "$dest" "$env_base" "$sops_secret" 2>/dev/null || rc_fail=$?
-
-  if [[ "$perm" == "600" && -z "$leftovers" ]] \
-      && grep -q '^BASE_KEY=from-nix$' "$dest" \
-      && grep -q '^TELEGRAM_TOKEN=abc123$' "$dest" \
-      && [[ "$stderr_out" == *"WARNING cannot read environmentFile"* ]] \
-      && [[ "$rc_fail" -ne 0 ]] \
-      && grep -q '^TELEGRAM_TOKEN=abc123$' "$dest"; then
-    pass "hermesEnvAfterSops: idempotent 0600 atomic write, missing-file warning, and failure rollback"
-  else
-    fail "hermesEnvAfterSops: write/perm/rollback contract failed (perm=$perm rc_fail=$rc_fail)"
-  fi
-}
-
 run_iso_burn_tests
 run_create_subvolumes_tests
-run_hermes_env_tests
 
 printf '\nSummary: %d passed, %d failed\n' "$PASS_COUNT" "$FAIL_COUNT"
 (( FAIL_COUNT == 0 ))

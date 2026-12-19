@@ -32,8 +32,8 @@
 │   ├── k3s/                  # k3s 单机 / GPU / 集群节点
 │   ├── lang/                 # cpp, csharp, go, java, json, julia, k8s, latex, lua, markdown, python, rust, web, yaml
 │   ├── llm/
-│   │   ├── agents/           # agent CLI、Hermes、org-wiki-mcp、skills 路由
-│   │   └── serving/          # vllm、agentgateway、strata、llama-cpp (CUDA/ROCm/Vulkan)
+│   │   ├── agents/           # agent CLI、org-wiki-mcp、skills 路由
+│   │   └── serving/          # vllm、agentgateway、strata、llama-cpp (CUDA/ROCm)
 │   ├── nix/                  # cache、remote builders、gc、github-token、channel
 │   ├── shell/                # bash, nushell, starship, zsh
 │   ├── stylix/               # 统一主题（enableReleaseChecks = false）

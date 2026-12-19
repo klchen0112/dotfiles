@@ -4,6 +4,8 @@
     url = "github:klchen0112/pi-config";
     inputs.nixpkgs.follows = "nixpkgs";
     inputs.home-manager.follows = "home-manager";
+    inputs.pi.inputs.bun2nix.inputs.treefmt-nix.follows = "treefmt-nix";
+    inputs.pi.inputs.bun2nix-x86_64-darwin.inputs.treefmt-nix.follows = "treefmt-nix";
   };
 
   den.aspects.pi = {

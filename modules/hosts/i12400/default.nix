@@ -15,7 +15,6 @@ in
       skill
       org-wiki-mcp
       # 启用桌面：加入 linux-desktop-home
-      # llm-deploy-vulkan
     ];
   };
 

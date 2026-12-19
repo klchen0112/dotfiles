@@ -141,7 +141,6 @@ builtins.mapAttrs (
           flatpak = (hm.services.flatpak or { }).enable or false;
           dsh = (hm.programs.dsh or { }).enable or false;
           pi = (hm.my.pi or { }).enable or false;
-          hermes = (hm.services.hermes-agent or { }).enable or false;
           orgWikiMcp = (hm.systemd.user.services or { }) ? org-wiki-mcp;
           uvToml = (hm.xdg.configFile or { }) ? "uv/uv.toml";
           skillsCount = builtins.length (((hm.programs.agent-skills or { }).skills or { }).enable or [ ]);

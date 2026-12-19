@@ -10,7 +10,6 @@ in
       emacs-twist
       python
       # llm-deploy-cuda
-      # hermes
       llm-agents
       # chatgpt
       pi
@@ -25,23 +24,6 @@ in
   den.aspects.${machine} = {
     provides.klchen = {
       homeManager = { ... }: {
-        # services.hermes-agent.settings = {
-        #   model = {
-        #     default = "swift-1.5-iq2_xs";
-        #     provider = "a99r50";
-        #     base_url = "http://127.0.0.1:8080/v1";
-        #   };
-        #   custom_providers = [
-        #     {
-        #       name = "a99r50";
-        #       base_url = "http://127.0.0.1:8080/v1";
-        #       models = [
-        #         "swift-1.5-iq2_xs"
-        #       ];
-        #     }
-        #   ];
-
-        # };
       };
     };
 

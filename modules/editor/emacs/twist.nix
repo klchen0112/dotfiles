@@ -6,6 +6,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
       inputs.systems.follows = "systems";
+      inputs.pkgs-by-name-for-flake-parts.follows = "pkgs-by-name-for-flake-parts";
     };
   };
   den.aspects.emacs-twist.homeManager =

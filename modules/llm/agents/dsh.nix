@@ -9,6 +9,8 @@ in
   flake-file.inputs = {
     deepseek-harness = {
       url = "github:Moraxyc/deepseek-harness.nix";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.systems.follows = "systems";
       # 故意不让 nixpkgs follows：cachix 里的 dsh / dsh-desktop 是按它自己 pin 的
       # nixpkgs 构建的，follows 反而会掉缓存。
     };

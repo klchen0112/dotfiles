@@ -13,6 +13,7 @@
     };
     firefox-addons = {
       url = "github:osipog/nix-firefox-addons";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -40,7 +41,6 @@
         enable = true;
         # 保留其它应用自己注册的 scheme，避免生成只读 mimeapps.list 后丢失
         associations.added = {
-          "x-scheme-handler/hermes" = "hermes.desktop";
           "x-scheme-handler/tg" = "org.telegram.desktop.desktop";
           "x-scheme-handler/tonsite" = "org.telegram.desktop.desktop";
         };

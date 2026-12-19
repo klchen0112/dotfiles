@@ -70,11 +70,21 @@
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    deepseek-harness.url = "github:Moraxyc/deepseek-harness.nix";
+    deepseek-harness = {
+      url = "github:Moraxyc/deepseek-harness.nix";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        systems.follows = "systems";
+      };
+    };
     den.url = "github:vic/den";
     deploy-rs = {
       url = "github:serokell/deploy-rs";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        flake-compat.follows = "flake-compat";
+        nixpkgs.follows = "nixpkgs";
+        utils.follows = "flake-utils";
+      };
     };
     devshell = {
       url = "github:numtide/devshell";
@@ -89,6 +99,7 @@
       inputs = {
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";
+        pkgs-by-name-for-flake-parts.follows = "pkgs-by-name-for-flake-parts";
         systems.follows = "systems";
       };
     };
@@ -105,21 +116,28 @@
     };
     firefox-addons = {
       url = "github:osipog/nix-firefox-addons";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        flake-utils.follows = "flake-utils";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
+    flake-compat = {
+      url = "github:edolstra/flake-compat";
+      flake = false;
     };
     flake-file.url = "github:vic/flake-file";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    flake-utils = {
+      url = "github:numtide/flake-utils";
+      inputs.systems.follows = "systems";
+    };
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    hermes-agent = {
-      url = "github:NousResearch/hermes-agent";
       inputs = {
-        flake-parts.follows = "flake-parts";
+        flake-compat.follows = "flake-compat";
         nixpkgs.follows = "nixpkgs";
       };
     };
@@ -149,13 +167,6 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-    llama-cpp-vulkan = {
-      url = "github:LaurentZuijdwijk/llama.cpp";
-      inputs = {
-        flake-parts.follows = "flake-parts";
-        nixpkgs.follows = "nixpkgs";
-      };
-    };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs = {
@@ -177,7 +188,10 @@
     };
     nix-cachyos-kernel = {
       url = "github:xddxdd/nix-cachyos-kernel/release";
-      inputs.flake-parts.follows = "flake-parts";
+      inputs = {
+        flake-compat.follows = "flake-compat";
+        flake-parts.follows = "flake-parts";
+      };
     };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
@@ -190,7 +204,10 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixos-wsl = {
       url = "github:nix-community/nixos-wsl";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        flake-compat.follows = "flake-compat";
+        nixpkgs.follows = "nixpkgs";
+      };
     };
     nixpkgs.url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1";
     nixpkgs-stable.url = "git+https://github.com/nixos/nixpkgs?shallow=1&ref=release-26.05";
@@ -215,6 +232,10 @@
       inputs = {
         home-manager.follows = "home-manager";
         nixpkgs.follows = "nixpkgs";
+        pi.inputs = {
+          bun2nix.inputs.treefmt-nix.follows = "treefmt-nix";
+          bun2nix-x86_64-darwin.inputs.treefmt-nix.follows = "treefmt-nix";
+        };
       };
     };
     pkgs-by-name-for-flake-parts.url = "github:drupol/pkgs-by-name-for-flake-parts";

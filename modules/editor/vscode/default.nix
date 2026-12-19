@@ -52,7 +52,7 @@
 
             ]
             ++ (with pkgs.vscode-marketplace; [
-              # ACP (Agent Client Protocol) client: 连 hermes / pi 等 ACP agent
+              # ACP (Agent Client Protocol) client: 连 pi 等 ACP agent
               formulahendry.acp-client
 
               spadin.zmk-tools
@@ -305,14 +305,9 @@
               "remote.SSH.localServerDownload" = false;
 
               # --------------------------------------------
-              # ACP (Agent Client Protocol): Hermes + pi
+              # ACP (Agent Client Protocol): pi
               # --------------------------------------------
               "acp.agents" = {
-                "Hermes Agent" = {
-                  command = "hermes";
-                  args = [ "acp" ];
-                  env = { };
-                };
                 "pi" = {
                   command = "pi-acp";
                   args = [ ];
