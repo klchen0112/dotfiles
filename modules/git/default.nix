@@ -43,22 +43,20 @@
               features = lib.mkDefault "side-by-side";
             };
           };
-          extraConfig = {
-            init.defaultBranch = "master"; # https://srid.ca/unwoke
-            core = {
-              ignorecase = false;
-              editor = "emacsclient";
-              quotepath = false;
-              autocrlf = false;
-              symlinks = true;
-            };
-            # commit.gpgSign = true;
-            # tag.gpgSign = true;
-            # user.signingkey = "8041DF8D45CD149D";
-            #protocol.keybase.allow = "always";
-            pull.rebase = true;
-            push.autoSetupRemote = true;
+          init.defaultBranch = "master"; # https://srid.ca/unwoke
+          core = {
+            ignorecase = false;
+            editor = "emacsclient";
+            quotepath = false;
+            autocrlf = false;
+            symlinks = true;
           };
+          # commit.gpgSign = true;
+          # tag.gpgSign = true;
+          # user.signingkey = "8041DF8D45CD149D";
+          #protocol.keybase.allow = "always";
+          pull.rebase = true;
+          push.autoSetupRemote = true;
         };
       };
       home.packages = with pkgs; [
