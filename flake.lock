@@ -446,11 +446,11 @@
         "twist-overrides": "twist-overrides"
       },
       "locked": {
-        "lastModified": 1797682383,
-        "narHash": "sha256-vaM6OexBXRczFW+dJ8HcCAIE74HvAZyNhu9qE4v8RwU=",
+        "lastModified": 1797961475,
+        "narHash": "sha256-hJhRjmax1fZ4s5m30ZD+PkUviibmGsaSHLT7TDrGM8Y=",
         "owner": "klchen0112",
         "repo": ".emacs.d",
-        "rev": "97de66726f6989aaf23eb8add51fc4ba77083ed5",
+        "rev": "9353fa3cc46d52d01490f6df19ce36545dbd61e0",
         "type": "github"
       },
       "original": {

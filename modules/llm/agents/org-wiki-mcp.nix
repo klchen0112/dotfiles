@@ -37,7 +37,10 @@
       }
       (lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
         systemd.user.services.org-wiki-mcp = {
-          Unit.Description = "MCP streamable HTTP bridge to Emacs org-wiki";
+          Unit = {
+            Description = "MCP streamable HTTP bridge to Emacs org-wiki";
+            After = [ "emacs.service" ];
+          };
           Service = {
             ExecStart = "${proxy} ${lib.escapeShellArgs args}";
             Environment = [ "PATH=${path}" ];
