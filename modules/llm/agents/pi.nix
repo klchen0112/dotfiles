@@ -91,6 +91,13 @@
         my.pi.package = pkgs.llm-agents.pi;
         programs.agent-skills.targets.pi.enable = true;
 
+        # pi-config 的 config/settings.nix 写死了 theme = "light/light"，与 stylix-home 的
+        # Modus Zenburn 暗色终端冲突；programs.pi.coding-agent.settings 类型是 lib.types.attrs
+        # 且上游整块使用 mkDefault，必须合并基底后再覆盖 theme，避免丢掉其它设置。
+        programs.pi.coding-agent.settings = (import "${inputs.pi-config}/config/settings.nix") // {
+          theme = "system";
+        };
+
         sops.secrets.${authSecret} = lib.mkIf config.my.pi.enable {
           sopsFile = authFile;
           format = "binary";
