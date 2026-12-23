@@ -29,6 +29,7 @@
         else
           ""
       );
+      stylix.targets.fcitx5.enable = pkgs.stdenv.hostPlatform.isLinux;
       i18n.inputMethod = {
         enable = pkgs.stdenv.hostPlatform.isLinux;
         type = "fcitx5";
