@@ -101,6 +101,7 @@ in
       "/var/lib/bluetooth"
       "/var/lib/nixos" # 用户/组 uid/gid 分配记录
       "/var/lib/systemd/coredump"
+      "/var/lib/systemd/timers" # 持久化 systemd timer 时间戳（如 fast-nix-gc）
       "/var/lib/flatpak"
       "/etc/NetworkManager/system-connections"
       "/etc/ssh" # ssh host key + sops age key

@@ -42,7 +42,7 @@
         enable = true;
         automatic = true;
         dates = "weekly";
-        deleteOlderThan = "30d";
+        deleteOlderThan = "14d";
         ensureFree = "50G";
         keepRecent = "1d";
       };
