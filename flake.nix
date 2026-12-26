@@ -13,6 +13,7 @@
       "https://niri.cachix.org"
       "https://klchen0112.cachix.org"
       "https://deepseek-harness-nix.cachix.org"
+      "https://nix-cache.clhodapp.dev"
     ];
     extra-trusted-public-keys = [
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
@@ -20,6 +21,7 @@
       "cuda-maintainers.cachix.org-1:0dq3bujKpuEPMCX6U4WylrUDZ9JyUG0VpVZa7CNfq5E="
       "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
       "deepseek-harness-nix.cachix.org-1:5NrkwLN9veNMhiINtU5ZeV4isXFhFsOwn6Ms7J1M+TA="
+      "nix-cache.clhodapp.dev-1:XV9+Oon4syQ1T63EtZgjcF+FcAQkOLr78BuY88n9pDM="
     ];
     lazy-trees = true;
     submodules = true;
@@ -243,6 +245,7 @@
       url = "github:DietrichGebert/ponytail";
       flake = false;
     };
+    rocn.url = "github:clhodapp/rocn";
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";

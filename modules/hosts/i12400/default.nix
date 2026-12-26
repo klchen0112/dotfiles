@@ -32,6 +32,7 @@ in
         sops
         nix-build-machines
         a99r50.nix-builder
+        llm-pyroclast
         # 启用桌面：加入 niri
       ];
       nix-builder = {
@@ -70,10 +71,23 @@ in
           # Bootloader.
           boot.loader.efi.canTouchEfiVariables = true;
           networking.networkmanager.enable = true;
+          nixpkgs.config.permittedInsecurePackages = [
+            "python3.14-modelscope-1.39.1"
+          ];
           environment.systemPackages = with pkgs; [
             clinfo
             mesa-demos
             nvtop
+            python314Packages.modelscope
+          ];
+
+          environment.persistence."/persist".directories = [
+            {
+              directory = "/var/lib/pyroclast";
+              user = "pyroclast";
+              group = "pyroclast";
+              mode = "0775";
+            }
           ];
 
           # Don't allow mutation of users outside of the config.

@@ -1,5 +1,6 @@
 {
   inputs,
+  lib,
   withSystem,
   ...
 }:
@@ -13,6 +14,10 @@
     nixpkgs.url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1"; # Nix Packages
     nixpkgs-unstable.url = "git+https://github.com/nixos/nixpkgs?shallow=1&ref=nixpkgs-unstable"; # Nix Packages
     nixpkgs-stable.url = "git+https://github.com/nixos/nixpkgs?shallow=1&ref=release-26.05"; # Nix Packages
+    # AMD TheRock ROCm 10.2.0 native Nix builds.
+    # Do NOT add `inputs.*.follows`: `overlays.default` uses ROCn's own nixpkgs
+    # pin so packages hit https://nix-cache.clhodapp.dev.
+    rocn.url = "github:clhodapp/rocn";
   };
   imports = [
     inputs.pkgs-by-name-for-flake-parts.flakeModule
@@ -36,6 +41,9 @@
         };
         overlays = [
           inputs.deploy-rs.overlays.default
+        ]
+        ++ lib.optionals (system == "x86_64-linux") [
+          inputs.rocn.overlays.default
         ];
       };
       pkgsDirectory = ../pkgs/by-name;
