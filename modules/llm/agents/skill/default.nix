@@ -90,10 +90,20 @@
             subdir = ".";
             filter.maxDepth = 1;
           };
+
+          local = {
+            path = ./local;
+            subdir = ".";
+            filter.maxDepth = 1;
+          };
         };
 
         # 所有 skill 逐一显式列出，按需注释/取消注释即可控制启停（注意 Antigravity 共享 20k token 描述预算）。
         skills.enable = [
+          # --- local (2) ---
+          "nix-remote-test-run"
+          "nix-remote-test-setup"
+
           # --- archify (2) ---
           "archify"
           "archify-pr"
@@ -171,86 +181,86 @@
           # "setup-pre-commit"
 
           # --- wondelai: code craftsmanship (8) ---
-          "clean-code"
-          "domain-driven-design"
-          "harness-audit"
-          "pragmatic-programmer"
-          "refactoring-patterns"
-          "software-design-philosophy"
-          "technical-documentation"
-          "working-with-legacy-code"
+          # "clean-code"
+          # "domain-driven-design"
+          # "harness-audit"
+          # "pragmatic-programmer"
+          # "refactoring-patterns"
+          # "software-design-philosophy"
+          # "technical-documentation"
+          # "working-with-legacy-code"
 
           # --- wondelai: systems architecture (5) ---
-          "clean-architecture"
-          "ddia-systems"
-          "high-perf-browser"
-          "release-it"
-          "system-design"
+          # "clean-architecture"
+          # "ddia-systems"
+          # "high-perf-browser"
+          # "release-it"
+          # "system-design"
 
           # --- wondelai: UX & design (11) ---
-          "design-everyday-things"
-          "hooked-ux"
-          "improve-retention"
-          "ios-hig-design"
-          "lean-ux"
-          "microinteractions"
-          "refactoring-ui"
-          "steve-jobs-design-review"
-          "top-design"
-          "ux-heuristics"
-          "web-typography"
+          # "design-everyday-things"
+          # "hooked-ux"
+          # "improve-retention"
+          # "ios-hig-design"
+          # "lean-ux"
+          # "microinteractions"
+          # "refactoring-ui"
+          # "steve-jobs-design-review"
+          # "top-design"
+          # "ux-heuristics"
+          # "web-typography"
 
           # --- wondelai: product & innovation (8) ---
-          "37signals-way"
-          "continuous-discovery"
-          "design-sprint"
-          "inspired-product"
-          "jobs-to-be-done"
-          "lean-analytics"
-          "lean-startup"
-          "mom-test"
+          # "37signals-way"
+          # "continuous-discovery"
+          # "design-sprint"
+          # "inspired-product"
+          # "jobs-to-be-done"
+          # "lean-analytics"
+          # "lean-startup"
+          # "mom-test"
 
           # --- wondelai: strategy & growth (7) ---
-          "blue-ocean-strategy"
-          "cold-start-problem"
-          "crossing-the-chasm"
-          "good-strategy-bad-strategy"
-          "monetizing-innovation"
-          "obviously-awesome"
-          "traction-eos"
+          # "blue-ocean-strategy"
+          # "cold-start-problem"
+          # "crossing-the-chasm"
+          # "good-strategy-bad-strategy"
+          # "monetizing-innovation"
+          # "obviously-awesome"
+          # "traction-eos"
 
           # --- wondelai: marketing, sales & influence (10) ---
-          "contagious"
-          "cro-methodology"
-          "hundred-million-offers"
-          "influence-psychology"
-          "made-to-stick"
-          "negotiation"
-          "one-page-marketing"
-          "predictable-revenue"
-          "scorecard-marketing"
-          "storybrand-messaging"
+          # "contagious"
+          # "cro-methodology"
+          # "hundred-million-offers"
+          # "influence-psychology"
+          # "made-to-stick"
+          # "negotiation"
+          # "one-page-marketing"
+          # "predictable-revenue"
+          # "scorecard-marketing"
+          # "storybrand-messaging"
 
           # --- wondelai: team & management (3) ---
-          "drive-motivation"
-          "high-output-management"
-          "team-topologies"
+          #"drive-motivation"
+          #"high-output-management"
+          #"team-topologies"
 
           # --- wondelai: metaskills (14) ---
-          "architecture-optimization"
-          "conversion-optimization"
-          "create-app"
-          "create-business"
-          "create-website"
-          "design-code-architecture"
-          "grow-app"
-          "grow-business"
-          "grow-website"
-          "improve-app"
-          "improve-business"
-          "improve-code-quality"
-          "improve-website"
-          "remove-technical-debt"
+          #"architecture-optimization"
+          #"conversion-optimization"
+          #"create-app"
+          #"create-business"
+          #"create-website"
+          #"design-code-architecture"
+          #"grow-app"
+          #"grow-business"
+          #"grow-website"
+          #"improve-app"
+          #"improve-business"
+          #"improve-code-quality"
+          #"improve-website"
+          #"remove-technical-debt"
         ];
 
         # 通用共享目录 $HOME/.agents/skills 默认开启；各 agent 专属 target（如 pi、antigravity）

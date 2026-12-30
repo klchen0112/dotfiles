@@ -35,6 +35,12 @@
 ### 开关已有 skill
 直接编辑 `default.nix` 中的 `skills.enable`，取消注释或注释对应条目即可。
 
+### 新增本地自定义 skill
+1. 在 `modules/llm/agents/skill/local/<name>/SKILL.md` 创建 skill（保持 1 层目录结构）。
+2. 执行 `git add -N modules/llm/agents/skill/local/<name>/SKILL.md`，让 Git 驱动的 Nix flake 可见该文件。
+3. 在 `default.nix` 的 `skills.enable`（`# --- local ---` 分组下）显式加入 `"<name>"`。
+4. 按下方「修改后验证」步骤检查格式与 bundle 结构。
+
 ### 新增 skill 源仓库
 1. 在 `default.nix` 的 `flake-file.inputs` 中添加新输入（普通技能仓库加 `flake = false;`）。
 2. 在仓库根目录运行 `nix run .#write-flake` 更新自动生成的 `flake.nix`（**切勿手动编辑 `flake.nix`**），然后锁入新输入：
