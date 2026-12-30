@@ -23,8 +23,28 @@ in
 
   den.aspects.${machine} = {
     provides.klchen = {
-      homeManager = { ... }: {
-      };
+      homeManager =
+        { pkgs, lib, ... }:
+        let
+          shadersDir = "${pkgs.mpv-shim-default-shaders}/share/mpv-shim-default-shaders/shaders";
+        in
+        {
+          programs.mpv.config = {
+            # 双显卡（AMD 610M + RTX 5070 Ti）下显式绑定独显，确保 Anime4K/ArtCNN/L2 插值全速运行
+            vulkan-device = "NVIDIA GeForce RTX 5070 Ti";
+            hwdec = "nvdec-copy";
+            glsl-shaders = lib.concatStringsSep ":" (
+              map (f: "${shadersDir}/${f}") [
+                "Anime4K_Clamp_Highlights.glsl"
+                "Anime4K_Restore_CNN_VL.glsl"
+                "Anime4K_Upscale_CNN_x2_VL.glsl"
+                "Anime4K_AutoDownscalePre_x2.glsl"
+                "Anime4K_AutoDownscalePre_x4.glsl"
+                "Anime4K_Upscale_CNN_x2_M.glsl"
+              ]
+            );
+          };
+        };
     };
 
     nixos =
