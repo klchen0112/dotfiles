@@ -15,20 +15,90 @@
       let
         orgWikiMcp = import ../../../lib/org-wiki-mcp.nix { inherit pkgs; };
         antigravityAllowedCommands = [
-          # 只读目录结构与文件元信息（不读文件内容，不含写/删/执行参数）
+          # 只读目录结构与文件元信息（不含 find/fd 等带 -exec/-delete 执行或删除参数的命令）
           "command(ls)"
+          "command(eza)"
           "command(tree)"
           "command(pwd)"
           "command(stat)"
           "command(du)"
+          "command(dust)"
           "command(df)"
+          "command(duf)"
+          "command(file)"
           "command(realpath)"
           "command(readlink)"
           "command(dirname)"
           "command(basename)"
           "command(which)"
+          "command(whereis)"
+          "command(type)"
+          "command(command -v)"
+
+          # 只读文本搜索、内容查看与比较（不含 sed/awk/sort/uniq/less 等可写文件或执行命令的工具）
+          "command(grep)"
+          "command(egrep)"
+          "command(fgrep)"
+          "command(rg)"
+          "command(cat)"
+          "command(head)"
+          "command(tail)"
+          "command(bat)"
+          "command(wc)"
+          "command(nl)"
+          "command(cut)"
+          "command(tr)"
+          "command(comm)"
+          "command(diff)"
+          "command(cmp)"
+          "command(jq)"
+          "command(strings)"
+          "command(md5sum)"
+          "command(sha1sum)"
+          "command(sha256sum)"
+          "command(b2sum)"
+          "command(cksum)"
+
+          # 只读系统与进程信息
+          "command(uname)"
+          "command(hostname)"
+          "command(whoami)"
+          "command(id)"
+          "command(date)"
+          "command(uptime)"
+          "command(free)"
+          "command(lsblk)"
+          "command(lscpu)"
+          "command(ps)"
+          "command(pgrep)"
+
+          # 只读 Git 命令
+          "command(git status)"
+          "command(git diff)"
+          "command(git log)"
+          "command(git show)"
+          "command(git grep)"
+          "command(git blame)"
           "command(git ls-files)"
           "command(git ls-tree)"
+          "command(git rev-parse)"
+          "command(git rev-list)"
+          "command(git merge-base)"
+          "command(git describe)"
+          "command(git shortlog)"
+          "command(git cat-file)"
+          "command(git symbolic-ref)"
+          "command(git check-ignore)"
+          "command(git remote -v)"
+          "command(git branch --show-current)"
+          "command(git branch --list)"
+          "command(git branch -a)"
+          "command(git branch -r)"
+          "command(git branch -v)"
+          "command(git tag -l)"
+          "command(git tag --list)"
+          "command(git config --get)"
+          "command(git config --list)"
 
           # 只读 / 不会产生系统或仓库变更的 Nix 命令
           "command(nix eval)"
@@ -196,7 +266,7 @@
         home.activation.antigravityOrgWikiMemory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
           run ${updateAntigravityMcp}
         '';
-        # 合并写入只读结构类与只读 Nix 命令的自动批准白名单，保留手工添加的规则与其他运行时配置。
+        # 合并写入常见只读命令（目录/文件、搜索/查看、系统信息、Git、Nix）的自动批准白名单，保留手工添加的规则与其他运行时配置。
         home.activation.antigravityPermissions = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
           run ${updateAntigravityPermissions}
         '';
