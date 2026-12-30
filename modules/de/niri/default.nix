@@ -123,5 +123,6 @@
     aria2
     im
     media
+    emby-to-local-player
   ];
 }
