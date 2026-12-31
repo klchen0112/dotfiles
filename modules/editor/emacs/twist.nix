@@ -11,6 +11,7 @@
   };
   den.aspects.emacs-twist.homeManager =
     {
+      config,
       pkgs,
       lib,
       ...
@@ -21,6 +22,11 @@
         with pkgs;
         [ qrencode ] ++ (lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ local.org-reminders ]);
       stylix.targets.emacs.enable = false;
+      # 将本地开发中的 org-wiki 仓库软链进 Emacs 本地 lisp 目录；
+      # emacs-config 启动时将其插到 load-path 最前覆盖 twist 版本，
+      # 仓库不存在的主机自动跳过并回退到 twist 打包版本（同时保留 org-ql / mcp-server-lib 等依赖）。
+      home.file.".local/share/emacs/lisp/org-wiki".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/open/org-wiki";
       programs.emacs-twist = {
         enable = true;
         settings = {
